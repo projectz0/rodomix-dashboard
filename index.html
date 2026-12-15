@@ -414,7 +414,7 @@ body.resumida-full .bottom-nav,body.resumida-full .global-topbar{visibility:hidd
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rodomix DRE">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <meta name="app-build" content="20261215114600">
+  <meta name="app-build" content="20261215154332">
 
 </head>
 <body>
@@ -728,346 +728,2665 @@ body.resumida-full .bottom-nav,body.resumida-full .global-topbar{visibility:hidd
 // DADOS — ESM/AMJU
 // ─────────────────────────────────────────────────────────────────────────────
 const ESM = {
-  nome: 'ESM/AMJU Renovadora de Pneus Ltda',
-  periodo: 'Janeiro–Agosto 2026',
-  meses: ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago'],
-  recBruta:  [765462,550221,709973,746897,790438,660499,984727,675906],
-  recLiq:    [590698,412451,537897,580969,598895,501579,765361,484011],
-  margem:    [135292,65786,65081,126198,120374,76956,267022,24152],
-  saldo:     [-91023,-125969,-146890,-91834,-116259,-165953,-19588,-268440],
-  cmvOTR:    [57.14,71.22,67.18,65.52,61.51,62.47,47.17,65.09],
-  cmvCarga:  [64.76,61.44,66.95,60.23,62.51,69.71,55.41,81.95],
-  cmvTotal:  [58.65,61.83,66.59,59.33,59.51,63.81,49.94,65.16],
-  margemPct: [17.68,11.96,9.17,16.90,15.23,11.65,27.12,3.57],
-  recLiqWF:  [590698,412451,537897,580969,598895,501579,765361,484011],
-  cmvWF:     [-448968,-340223,-472794,-443114,-470355,-421432,-491802,-440432],
-  margemWF:  [135292,65786,65081,126198,120374,76956,267022,24152],
-  despComWF: [-94371,-65562,-96093,-93956,-113766,-92829,-101893,-91166],
-  despAdmWF: [-107578,-107015,-102611,-110254,-102572,-106881,-121294,-119047],
-  resOpWF:   [-66656,-106791,-133623,-78012,-95965,-122755,43835,-186062],
-  ebitdaVals:[-66656,-106791,-133623,-78012,-95965,-122755,43835,-186062],
-  ebitdaPct: [-8.71,-19.41,-18.82,-10.44,-12.14,-18.59,4.45,-27.53],
-  fixData: {
-    '-1': { vals:[877252,749636,105264,138065], total:1870217, gap:1025956, label:'Somatório Jan–Ago' },
-    '0': { vals:[107578,94371,9579,4500], total:216028, gap:91023, label:'Janeiro' },
-     '1': { vals:[107015,65562,8030,4500], total:185107, gap:125969, label:'Fevereiro' },
-     '2': { vals:[102611,96093,8010,4500], total:211214, gap:146890, label:'Março' },
-     '3': { vals:[110254,93956,9322,4500], total:218032, gap:91834, label:'Abril' },
-     '4': { vals:[102572,113766,8448,11846], total:236632, gap:116259, label:'Maio' },
-     '5': { vals:[106881,92829,4125,39073], total:242908, gap:165953, label:'Junho' },
-     '6': { vals:[121294,101893,20625,34573], total:278385, gap:19588, label:'Julho' },
-     '7': { vals:[119047,91166,37125,34573], total:281911, gap:268440, label:'Agosto' },
-  },
-  comments: {
-    6: {'Jun':'BRUTO - 395.656,90'},
-    10: {'Jun':'BRUTO - 255.820,00'},
-    116: {'Ago':'DIA DOS PAIS - 190,00'},
-    132: {'Jun':'MARIA DAS DORES - 144,00'},
-    2: {'Mar':'ANÁLISE: → Aumento da receita OTR comparado ao mês 02, porém abaixo do mês 01.\n→ Aumento da receita de carga, referente aos dois meses anteriores.','Abr':'DESCONTO 3848,00 DIVIDO PARA CARGA E OTR\nE DESCONTO EM RECLAMAÇÃO - 4.010,00\n\nTOTAL DE DESCONTO: 7.858,00','Jun':'FATURAMENTO BRUTO = 660.467,00\nDESCONTO = 15.078,00 (RECLAMAÇÃO 8.990,00)'},
-    7: {'Fev':'DESCONTO - 2.050,00'},
-    8: {'Jan':'PÓ DE RASPA - 2.000,00','Fev':'PÓ DE RASPA - 2.880,00'},
-    13: {'Mar':'RECEITA TOTAL ESM = 542.762 (DESCONTO = 5.294,00)\n= 537.468,00','Mai':'DESCONTO ABATIDO = 6.123,00','Jul':'DESCONTO - 7.322,00\nRECLAMAÇAO - 8.626,00','Ago':'RECLAMAÇÃO - 25.036,00\nDESCONTO - 3.607,00'},
-    29: {'Jan':'213 PNEUS - 8.634,20KG\n42 PNEUS - 1.377,2KG\nTOTAL = 258 PNEUS - 10.011,40 KG','Fev':'64 PNEUS - 2.247KG\n78 PNEUS - 2.840KG\nTOTAL = 142 PNEUS - 5.087KG','Mar':'39 PNEUS - 4.363 KG\n166 PNEUS - 5.329,70KG\nTOTAL = 205 PNEUS - 9.692,7 KG','Abr':'4 PNEUS - 82,5KG\n350 PNEUS - 11.353,50KG\nTOTAL = 354 PNEUS - 11.436KG','Mai':'469 PNEUS\n12.450KG\n149.411','Jun':'359 PNEUS\n11.298,90KG','Jul':'420 PNEUS\n11.909,01 KG','Ago':'337 PNEUS\n8.449,50 KG'},
-    35: {'Jan':'Arlindo da Silva - 2.839,19','Fev':'ARLINDO DA SILVA - 315,23\nJERRE - 2.845,24\nTIAGO - 2.845,24','Mar':'Antonio Gonçalo - 3.152,27\nManoel Da Silva - 3.152,27\nJerre dos Santos - 315,23\nTiago José - 315,23','Abr':'DIOMAR - 3.152,27\nDEIVID - 3.152,27','Jun':'José Raimundo - 2.828,80\nSilverio de Jesus - 3.152,27'},
-    42: {'Jan':'3 PNEUS - 223 KG\n1 PNEU - 69KG','Fev':'2 PNEUS - 76KG\n1 PNEUS - 35,50KG','Mar':'3 PNEUS - 122 KG\n3 PNEUS - 55KG','Abr':'1 PNEU - 21KG\n2 PNEUS - 40,50 KG\nTOTAL = 3 PNEUS - 61,5KG','Mai':'4 PNEUS\n110,50KG','Jun':'6 PNEUS\n143KG','Jul':'7 PNEUS\n162,51 KG','Ago':'13 PNEUS\n299,50 KG'},
-    43: {'Mar':'Walase Celestino - 8.267,00\nErenildo De Souza - 8.901,09'},
-    44: {'Mai':'DIÁRIAS - \nWALASE - 1.650,00\nADRIEL - 1.050,00\nDEIVIDE - 100,00\nJERRE - 100,00\nSILVERIO - 100,00\nTHIAGO - 100,00','Jun':'Diária de Produção'},
-    51: {'Jan':'1 PNEU\n503 PNEUS - 263,65 POR BANDA','Fev':'401 PNEUS - 107.452,55\n3 PNEUS - 671,73\n267,63 POR BANDA','Mar':'10 PNEUS - 378,59 POR BANDA\n464 PNEUS - 261,59 POR BANDA\nTOTAL = 474 PNEUS - 274,05 POR BANDA','Abr':'431 PNEUS - 117.606,13\n272,86 POR BANDA','Mai':'466 PNEUS - 127.485,83\n273,57 POR BANDA','Jun':'361 PNEUS\n286,19 POR BANDA','Jul':'565 PNEUS\n283,67 POR BANDA','Ago':'380 PNEUS\n326,23 POR BANDA'},
-    57: {'Jan':'Eliel de Jesus - 2.845,31','Fev':'ELIEL - 315,23','Mar':'Ricardo Batista - 3.152,27','Jun':'Marcos Sampaio - 3.152,27','Ago':'EDSON CARLOS - 495,75\nISRAEL - 420,31\nROBSON - 3047,19'},
-    64: {'Jun':'1 PNEU','Jan':'4 PNEUS','Fev':'1 PNEU','Mar':'2 PNEUS','Abr':'5 PNEUS - 1.306,11','Mai':'6 PNEUS - 1.646,66','Jul':'5 PNEUS - 1.410,70','Ago':'20 PNEUS - 6.227,74'},
-    65: {'Mar':'Edimar Dias - 13.287,00','Mai':'ADRIEL DE JESUS - 7.091,00'},
-    68: {'Mai':'EDSON CARLOS - 100,00'},
-    82: {'Jan':'Amauri - 1.470,00\nJosé Carlos - 980,00\nReginaldo - 500,00\nAri Robério - 800,00','Fev':'AMAURI - 1.010,00\nJOSE CARLOS - 910,00\nARI ROBERIO - 720,00','Mar':'AMAURI - 1.260,00\nJOSE CARLOS - 1.780,00\nARI ROBERIO - 960,00','Abr':'AMAURI - 1.290,00\nJOSE CARLOS - 1.810,00\nARI ROBERIO - 760,00','Mai':'AMAURI - 1.050,00\nJOSE CARLOS - 1.900,00\nROGERIO - 1.300,00\nARI ROBERIO - 800,00','Jun':'Amauri - 580,00\nJosé Carlos - 2.000,00\nGilmar - 1.036,00\nAri Robério - 880,00\nRogério - 1.170,00','Jul':'AMAURI - 1.610,00\nGILMAR - 552,00\nJOSE CARLOS - 1.810,00\nARI - 560,00\nROGERIO -1.300,00','Ago':'AMAURI - 1.310,00\nJOSE CARLOS - 1.310,00\nROGERIO - 1.560,00\nARI - 800,00\nWANDERSON - 560,00'},
-    84: {'Mar':'MECANICO - 700,00 (STRADA RDA)','Mai':'VARIADOS - 11.152,21','Jun':'Despesas variadas','Jul':'DESPESAS VARIADAS'},
-    87: {'Mai':'MARIA DAS DORES - 2.017,24','Jun':'Albério Brasileiro - 2.933,33\nAmauri Pereira - 2.998,41'},
-    97: {'Mai':'EDIMAR - MECANICO - 3.800,00','Jul':'EDIMAR MECANICO - 3.500,00','Ago':'EDIMAR MECANICO - 4.300,00'},
-    125: {'Jan':'Gilmar - 513,00','Fev':'GILMAR - 394,00\nGILMAR - 700,00','Mar':'GILMAR - 524,00','Abr':'ANTONIO - 1.879,15\nGILMAR - 1.022,30','Jul':'ANTONIO - 1.000,00\nEMERSON - 1.700,00\nEMERSON - 1.700,00\nEMERSON - 1.700,00\nEMERSON - 42,48','Ago':'EMERSON - 5.206,80\nABECIO - 2.700,00'},
-    136: {'Abr':'ALANE RODRIGUES - 1.940,50','Mai':'JNT FARDAMENTOS - 540,00'},
-    144: {'Jan':'RAONIR - 700,00\nRAONIR - 700,00\nADV - 1.071,74','Fev':'RAONIR - 700,00\nRAONIR - 700,00\nADV - 1.110,26','Mar':'ADV - 1.080,30\nRAONNI - 700,00\nRAONNI - 700,00','Abr':'RAONIR - 700,00\nRAONIR - 700,00\nADV - 1.073,88','Mai':'ADV - 1.071,74\nRAONNI - 700,00\nRAONNI - 700,00','Jun':'Raonir - 700,00','Jul':'RAONNI - 700,00\nRAONNI - 700,00\nADV - 1.071,74','Ago':'RAONNI - 700,00\nRAONNI - 700,00\nADV - 1.071,74'},
-    149: {'Jan':'MERCADO LIVRE - 32,56\nRONNY MARCIO - 300,00\nLIVIA MARIA - 195,00','Fev':'RONNY MARCIO - 150,00\nPERBOARE - 285,00\nMERCADO LIVRE - 32,56','Mar':'MERCADO LIVRE - 32,56','Abr':'MERCADO LIVRE - 32,56\nRONNY MARCIO - 200,00'},
-    153: {'Fev':'AMANDA - 1.027,00','Mar':'Marcone - 6.390,00'},
-    156: {'Jan':'TRT 5A REGIÃO - 4.000,00\nJOÃO MACÁRIO - 3.524,19','Fev':'TRT 5A REGIÃO - 4.000,00\nJOÃO MACÁRIO - 3.524,19','Mar':'TRT 5A REGIÃO - 4.000,00\nJOÃO MACÁRIO - 3.524,19','Abr':'TRT 5A REGIÃO - 4.000,00\nJOÃO MACÁRIO - 3.524,19','Mai':'TRT 4° REGIÃO - 4.000,00','Jun':'TRT 5ª Região - 4.000,00\nJoão Macário - 3.524,19\nJoão Macário - 3.524,19','Jul':'TRT 5ª REGIAO - 2.603,05\nTRT 5ª REGIAO - 4.000,00','Ago':'TRT 5* REGIÃO'},
-    164: {'Jan':'SEG BAHIA SISTEMA DE ALARMES - 357,99'},
-    165: {'Jan':'ECOTONO - 948,50\nCUARELLI - 1.500,00\nNIT - 290,00\nINSTITUTO EUVADO - 70,00\nECOTONO - 938,60','Fev':'NIT - 175,00\nINST EUVADO - 70,00\nECOTONO - 968,41\nECOTONO - 960,18','Mar':'EDIMAR - 2.000,00\nECOTONO - 928,70\nNIT - 175,00\nINST EUV LOD - 70,01\nECOTONO - 948,50','Abr':'CASCALHOS E ATERROS - 2.500,00 (GUIMARAES DA SILVA)\nECOTONO - 928,70\nNIT - 175,00\nECOTONO - 908,90\nRECARGA DE CARTUCHOS - 260,00','Mai':'DIARISTA - ALINE - 240,00\nOSVALDO -  480,00\nOSLVADO (RENOVAÇÃO ALVARA DE FUNCIONAMENTO) - 250,00\nECOTONO - 899,00\nNIT - 175,00\nSAFE CHECK - 203,00\nFRANCISCO (REF A PRODUÇÃO DE MAT DE LIGAÇÃO) - 409,50\nRECARGA DE CARTUCHO - 325,00\nECOTONO - 928,70\nOSLVADO (ALVARA) - 250,00\nASENSE - 629,93','Jun':'Consultoria Caique - 600,45\nEcotono - 918,40\nEdimar - 3.900,00\nEcotono - 908,90\nDiária de Limpeza - 120,00','Jul':'CONSULTORIA CAIQUE - 770,31\nECOTONO - 918,80\nOSVALDO - 400,00\nECOTONO - 918,80\nNIT - 175,00\nNIT - 175,00\nLIVIA (MANUTENÇÃO DE CARTUCHOS) - 295,00\nLIVIA (RECARGA MENSAL DE CARTUCHOS) - 150,00\nLIVIA - 295,00','Ago':'CONSULTORIA CAIQUE - 530,78\nECOTONO - 908,90\nECOTONO - 938,60\nNIT - 175,00\nLIVIA - 225,00'},
-    167: {'Jan':'DAJE - 41,78\nCUSTAS JUDICIAIS - 692,82','Fev':'TAXA - MEIO AMBIENTE - 6.935,19\nTAXA - MEIO AMBIENTE - 6.935,19\nLICENÇA AMBIENTAL','Mar':'DAE HONORARIO EXTRA JUDICIAL - 165,12\nDAE HONORARIO EXTRA JUDICIAL - 170,30\nDAJE - 270,22\nDAJE - 270,22','Abr':'DAM TFF - 985,92\nLICENÇA MEIO AMBIENTE - 600,00\nDAM TFF - 1.971,85\nMEIO AMBIENTE - 600,00','Mai':'TFF - 1.971,85','Jun':'TFF - 985,92\nDAJE - 78,30\nDAJE - 291,50\nCartório - 98,40\nTFF - 1.971,85','Jul':'CARTORIO - 1.000,46','Ago':'TAXAS CARTORIO - 2.452,12'},
-    180: {'Fev':'CAIXA ECONO - 6.647,97'},
-    181: {'Mai':'LUCANEL - 4.323,25\nLUCANEL - 3.023,00\nJ.A - 4.500,00','Jun':'LUCANEL - 4.323,25\nLUCANEL - 3.023,00\nLUCANEL - 27.227,00\nJ.A - 4.500,00','Jul':'LUCANEL - 27.227,00\nLUCANEL - 4.323,25\nLUCANEL - 3.023,00','Ago':'LUCANEL - 27.227,00\nLUCANEL - 4.323,25\nLUCANEL - 3.023,00'},
-    182: {'Abr':'JUROS BANCÁRIOS - 8.316,65\nDELMONTE - 1.129,80\nJUROS BANCÁRIOS - 12.510,03\nDELMONTE - 7.892,31'},
-    183: {'Jan':'VEICULOS - 1.588,90\nMAQ E EQUIP - 3.666,69\nJ.A = 4.323,25','Fev':'INSTALAÇÕES - 39,80\nJ.A - 4.323,25\nMAQ E EQUIPA - 3.663,69','Mar':'J.A - 4.323,25\nMAQ E EQUIP - 3.666,69','Abr':'J.A - 4.323,25\nVEICULOS - 1.618,98\nVEICULOS - 1.581,48\nVEICULOS - 1.798,36','Mai':'CLAUDENIR - 4.125,00','Jun':'CLAUDENIR - 4.125,00','Jul':'CLAUDENIR - 5.500,00\nCLAUDENIR - 5.500,00\nCLAUDENIR - 5.500,00\nCLAUDENIR - 4.125,00','Ago':'CLAUDENIR - 4.125,00\nCLAUDENIR - 5.500,00\nCLAUDENIR - 5.500,00\nCLAUDENIR - 5.500,00\nCLAUDENIR - 5.500,00\nCLAUDENIR - 5.500,00\nCLAUDENIR - 5.500,00'},
-    186: {'Mai':'JUROS - 25.910,91\nDESP TIT DESCON - 4.429,59\nJUROS - 8.498,01'},
-    141: {'Jul':'LICENCIAMENTO RDB4E24 (ONIX) - 3350,00','Ago':'RDF8B34 - 2.815,01\nRDI0F33 - 4.800,00\nRDQ3B61 - 2.626,47\nRDE4A01 - 2.183,64'},
-  },
-  dre: [
-    {g:true,  label:'RECEITA',                          v:[null,null,null,null,null,null,null,null]},
-    {         label:'Receita Recapagem OTR',             v:[359452,163124,318424,330793,374723,353698,488893,320187]},
-    {         label:'Receita Duplagem OTR',              v:[21982,22330,24856,25740,18587,27990,26356,20876]},
-    {         label:'Receita Conserto OTR',              v:[4866,4694,8054,7945,11117,13968,8694,9871]},
-    {bold:true,label:'Total Receita OTR',                v:[386300,190148,351334,364478,404426,392000,523943,350934], rowNum:6},
-    {         label:'Receita Recapagem Carga',           v:[340630,325675,350660,333450,353965,254036,438745,258141], rowNum:7},
-    {         label:'Receita Produto',                   v:[2000,2880,50,2432,0,0,0,0], rowNum:8},
-    {         label:'Receita Conserto Carga',            v:[9783,4760,2920,3330,520,1784,2846,562]},
-    {bold:true,label:'Total Receita Carga',              v:[352413,333315,353630,339212,354485,253262,441591,258703], rowNum:10},
-    {         label:'Outras Receitas',                   v:[21461,21375,0,38757,27220,10638,21790,64756]},
-    {         label:'Recuperação de Despesas',           v:[5289,5383,5009,4449,4307,4599,4724,5121]},
-    {bold:true,label:'Receita de Vendas Bruta',          v:[765462,550221,709973,746897,790438,660499,984727,675906], highlight:'blue', rowNum:2, rowNum:13},
-    {neg:true,bold:true,label:'Impostos Totais',         v:[-174764,-137770,-172076,-165927,-191543,-158920,-219365,-191895]},
-    {neg:true, label:'  PIS/COFINS/CSLL/IRPJ',          v:[-129146,-91258,-123571,-122931,-133037,-113114,-167975,-106237]},
-    {neg:true, label:'  Encargos Sociais ESM',           v:[-24710,-25155,-23596,-21113,-22439,-23572,-25128,-27035]},
-    {neg:true, label:'  ICMS Antecipação Parcial',       v:[-20908,-21357,-24909,-21884,-36067,-22233,-26263,-58623]},
-    {bold:true,label:'Receita de Vendas Líquida',        v:[590698,412451,537897,580969,598895,501579,765361,484011], highlight:'blue'},
-    {g:true,  label:'CMV',                               v:[null,null,null,null,null,null,null,null]},
-    {neg:true,bold:true,label:'CMV Total',               v:[-448968,-340223,-472794,-443114,-470355,-421432,-491802,-440432]},
-    {neg:true,bold:true,label:'  CMV OTR Total',         v:[-220730,-135430,-236035,-238794,-248750,-244878,-247120,-228432]},
-    {neg:true, label:'    Borracha MDB',                 v:[-120137,-62224,-116312,-137232,-149411,-135587,-142908,-101394], rowNum:29},
-    {neg:true, label:'    Bônus de Produção OTR',        v:[-4677,-3789,-4946,-6727,-9246,-7972,-7698,-10224]},
-    {neg:true, label:'    Energia OTR',                  v:[-18180,-11657,-18990,-12358,-14153,-21540,-8266,-17177]},
-    {neg:true, label:'    Fretes OTR',                   v:[-492,-54,-1252,-6289,-594,-1110,-367,-4229]},
-    {neg:true, label:'    Férias OTR',                   v:[-2839,-6006,-6935,-6305,0,-5981,0,0], rowNum:35},
-    {neg:true, label:'    FGTS OTR',                     v:[-1899,-1935,-1558,-1459,-1283,-1472,-1434,-1772]},
-    {neg:true, label:'    Lenha OTR',                    v:[-10151,-4266,-9320,-7673,-9758,-12439,-11013,-10906]},
-    {neg:true, label:'    Manchão OTR',                  v:[-3240,-1499,-3053,-2598,-2514,-3892,-4109,-2994]},
-    {neg:true, label:'    Materiais Secundários OTR',    v:[-24470,-15112,-26118,-29740,-32934,-26518,-38324,-27905]},
-    {neg:true, label:'    Manutenção Máquinas OTR',      v:[-3475,-1228,-3751,-1963,-1133,-470,-4494,-7459]},
-    {neg:true, label:'    Reprocessos OTR',              v:[-3532,-1373,-2180,-738,-1326,-1637,-1956,-3594], rowNum:42},
-    {neg:true, label:'    Recisões OTR',                 v:[0,0,-17168,0,0,0,0,-7379], rowNum:43},
-    {neg:true, label:'    Serviços de Terceiros OTR',    v:[0,0,0,0,-3100,-7525,0,0], rowNum:44},
-    {neg:true, label:'    Salários OTR',                 v:[-25318,-24333,-22134,-23358,-21318,-17364,-23994,-30634]},
-    {neg:true, label:'    Vale Transporte OTR',          v:[-2319,-1954,-2318,-2354,-1980,-1372,-2557,-2764]},
-    {neg:true,bold:true,label:'  CMV Carga Total',       v:[-228238,-204793,-236759,-204320,-221605,-176553,-244682,-212001]},
-    {neg:true, label:'    Bandas',                       v:[-132841,-108124,-125164,-117606,-127486,-103316,-160273,-123970], rowNum:51},
-    {neg:true, label:'    Bônus de Produção Carga',      v:[-3896,-3475,-4214,-5004,-4410,-2580,-1424,-2092]},
-    {neg:true, label:'    Energia Carga',                v:[-16488,-20263,-19112,-11417,-12406,-13771,-6968,-12665]},
-    {neg:true, label:'    Fretes Carga',                 v:[-446,-93,-1260,-5810,-521,-710,-310,-3118]},
-    {neg:true, label:'    Férias Carga',                 v:[-2845,-315,-3152,0,0,-3152,0,-3963], rowNum:57},
-    {neg:true, label:'    FGTS Carga',                   v:[-2309,-2258,-2051,-1799,-1736,-1777,-1860,-1676]},
-    {neg:true, label:'    Lenha Carga',                  v:[-9206,-7415,-9380,-7089,-8553,-7953,-9283,-8041]},
-    {neg:true, label:'    Manchão Carga',                v:[-2939,-2606,-3072,-2400,-2203,-2489,-3467,-2208]},
-    {neg:true, label:'    Materiais Secundários Carga',  v:[-22193,-26267,-26286,-27474,-28867,-16954,-32306,-20575]},
-    {neg:true, label:'    Manutenção Máquinas Carga',    v:[-3151,-2135,-3775,-1814,-993,-300,-3788,-5500]},
-    {neg:true, label:'    Reprocessos Carga',            v:[-855,-178,-623,-1306,-1647,-200,-1411,-6228], rowNum:64},
-    {neg:true, label:'    Recisões Carga',               v:[0,0,-13287,0,-7091,0,0,0], rowNum:65},
-    {neg:true, label:'    Salários Carga',               v:[-28894,-29544,-22949,-20598,-23462,-21418,-21219,-20058]},
-    {neg:true, label:'    Serviço de Terceiros Carga',   v:[0,0,0,0,-100,0,0,0], rowNum:68},
-    {neg:true, label:'    Vale Transporte Carga',        v:[-2173,-2117,-2433,-2004,-2130,-1933,-2373,-1907]},
-    {neg:true, label:'  Custo Venda de Produto',         v:[-6438,-6443,-21,-11657,-8166,-3191,-6537,-19427]},
-    {bold:true,label:'Margem de Contribuição',           v:[135292,65786,65081,126198,120374,76956,267022,24152], highlight:'green'},
-    {g:true,  label:'DESPESAS',                          v:[null,null,null,null,null,null,null,null]},
-    {neg:true,bold:true,label:'Despesas Comerciais',     v:[-94371,-65562,-96093,-93956,-113766,-92829,-101893,-91166]},
-    {neg:true, label:'  Bônus de Produção Com.',         v:[-1005,-540,-402,-1120,-1416,-1208,-1300,-1218]},
-    {neg:true, label:'  Combustíveis',                   v:[-33219,-23533,-37715,-40978,-40636,-33360,-34912,-33282]},
-    {neg:true, label:'  Comissão de Vendedores',         v:[-36399,-21786,-30415,-30326,-33932,-29689,-37429,-23379]},
-    {neg:true, label:'  Despesas com Viagens Com.',      v:[-3811,-2640,-4000,-3860,-5050,-5666,-5832,-5540], rowNum:82},
-    {neg:true, label:'  Despesas com Veículos',          v:[-7199,-3891,-9740,-4317,-11152,-1498,-2718,-5252], rowNum:84},
-    {neg:true, label:'  FGTS Comercial',                 v:[-608,-725,-725,-725,-889,-1038,-921,-1061]},
-    {neg:true, label:'  Férias Com.',                    v:[0,0,0,0,-2017,-5932,0,0], rowNum:87},
-    {neg:true, label:'  Salários Comercial',             v:[-11438,-11865,-11865,-11865,-13918,-13578,-14188,-16060]},
-    {neg:true, label:'  Serviços de Terceiros Com.',     v:[0,0,0,0,-3800,0,-3500,-4300], rowNum:97},
-    {neg:true, label:'  Seguros de Veículos',            v:[0,0,-411,0,0,0,0,0]},
-    {neg:true, label:'  Vale Transporte Com.',           v:[-692,-582,-821,-766,-955,-862,-1094,-1073]},
-    {neg:true,bold:true,label:'Despesas Administrativas',v:[-107578,-107015,-102611,-110254,-102572,-106881,-121294,-119047]},
-    {neg:true, label:'  Aluguel de Imóvel',              v:[-20000,-20000,-20000,-20000,-20000,-20000,-20000,-20000]},
-    {neg:true, label:'  Água e Esgoto',                  v:[-3313,-4567,-2758,-2146,-2539,-3377,-4152,-2926]},
-    {neg:true, label:'  Assessoria Contábil',            v:[-1621,-1769,-1734,-1830,-1734,-1734,-1734,-1734]},
-    {neg:true, label:'  Assessoria Jurídica',            v:[-2222,-1704,-1853,-2354,-2437,-2529,-2909,-2206]},
-    {neg:true, label:'  Assessoria Técnica',             v:[-3030,-2324,-2527,-2825,-2924,-2810,-3232,-2452]},
-    {neg:true, label:'  Assessoria Perfil Gestão',       v:[0,-262,0,0,-1107,-3002,-3852,-2654]},
-    {neg:true, label:'  A S Advocacia',                  v:[0,-252,0,0,-1064,-3002,-3852,-2654]},
-    {neg:true, label:'  Asense Consultoria',             v:[0,0,0,0,0,-627,-805,-555]},
-    {neg:true, label:'  Assistência Médica',             v:[-437,-598,0,-674,0,-538,-351,-470]},
-    {neg:true, label:'  Bombeiro Tx',                    v:[0,0,0,0,0,0,-3384,-330]},
-    {neg:true, label:'  Brindes',                        v:[0,0,0,0,0,0,0,-190], rowNum:116},
-    {neg:true, label:'  Consultoria Empresarial',        v:[-4646,-3564,-3875,-4332,-4483,-4308,-5818,-4413]},
-    {neg:true, label:'  Comissão de Cobrança',           v:[-305,-78,-83,-188,0,0,-91,-81]},
-    {neg:true, label:'  Despesas com Viagens Adm.',      v:[-513,-1094,-524,-2901,0,0,-6142,-7907], rowNum:125},
-    {neg:true, label:'  Despesas de Cartório',           v:[-82,0,0,-84,-42,0,0,0]},
-    {neg:true, label:'  E.P.I',                          v:[0,-850,0,0,0,-575,-439,-584]},
-    {neg:true, label:'  Férias Administrativo',          v:[0,0,0,0,0,-144,0,0], rowNum:132},
-    {neg:true, label:'  FGTS Administrativo',            v:[-434,-434,-290,-343,-334,-293,-338,-450]},
-    {neg:true, label:'  Fardamento',                     v:[0,0,0,-1941,-2481,0,0,-540], rowNum:136},
-    {neg:true, label:'  Internet',                       v:[-260,-260,-265,-260,-260,-263,-264,-260]},
-    {neg:true, label:'  IPTU/TFF',                       v:[0,0,0,0,0,0,0,-2729]},
-    {neg:true, label:'  IPVA', rowNum:141,                           v:[-3360,0,0,-3298,-5221,0,-3350,-12425]},
-    {neg:true, label:'  IRPJ',                           v:[-171,0,0,0,0,0,0,0]},
-    {neg:true, label:'  Manutenção Rede/Software',       v:[-2472,-2510,-2480,-2474,-2472,-2472,-2472,-2472], rowNum:144},
-    {neg:true, label:'  Manutenção Instalações',         v:[0,-183,0,0,0,-208,0,-203]},
-    {neg:true, label:'  Manutenção Equipamentos',        v:[-528,-468,-33,-233,0,-198,0,-200], rowNum:149},
-    {neg:true, label:'  Material Uso e Consumo',         v:[-913,-1417,-1351,-2086,-1050,-967,-237,-1142]},
-    {neg:true, label:'  Material de Limpeza',            v:[0,0,0,0,-341,-326,-550,0], rowNum:150},
-    {neg:true, label:'  Processo Trabalhista',           v:[-7524,-7524,-7524,-7524,-4000,-11048,-6603,-3500], rowNum:156},
-    {neg:true, label:'  Pro Labore Sócios',              v:[-10101,-7748,-8425,-9416,-9746,-9366,-10775,-8172]},
-    {neg:true, label:'  Rateio CSC',                     v:[-27836,-21212,-22495,-25126,-23043,-22328,-24920,-19129]},
-    {neg:true, label:'  Reposição Fundo Fixo',           v:[-1372,-805,-2429,-2051,-2726,-1445,-1875,-2399]},
-    {neg:true, label:'  Rescisões Adm.',                 v:[0,-1027,-6390,0,0,0,0,0], rowNum:153},
-    {neg:true, label:'  Salários Administrativo',        v:[-6721,-5921,-4121,-4121,-3473,-4013,-4921,-6121]},
-    {neg:true, label:'  Segurança Patrimonial',          v:[-358,-356,-421,-356,-421,-356,-356,-356], rowNum:164},
-    {neg:true, label:'  Serviços de Terceiros',          v:[-3747,-2174,-2122,-4773,-4790,-4620,-4098,-2778], rowNum:165},
-    {neg:true, label:'  Taxas Diversas',                 v:[-735,-13870,-876,-4158,-2118,-4812,-1000,-2452], rowNum:167},
-    {neg:true, label:'  Tarifas Financeiras',            v:[-3542,-2997,-8700,-3751,-2915,-496,-1520,-3292]},
-    {neg:true, label:'  Tarifas Financeiras DO IT',      v:[-412,-355,-372,-422,-459,-483,-507,-507]},
-    {neg:true, label:'  Telefonia',                      v:[0,0,-325,0,0,0,0,0]},
-    {neg:true, label:'  Vale Transporte Adm.',           v:[-923,-693,-635,-589,-393,-537,-746,-764]},
-    {bold:true,label:'Resultado Operacional (EBITDA)',   v:[-66656,-106791,-133623,-78012,-95965,-122755,43835,-186062], highlight:'red'},
-    {g:true,  label:'ABAIXO DO EBITDA',                  v:[null,null,null,null,null,null,null,null]},
-    {neg:true, label:'  Amortização de Empréstimos',     v:[0,-6648,0,0,0,0,0,0], rowNum:180},
-    {neg:true, label:'  Juros de Empréstimos',           v:[-4500,-4500,-4500,-4500,-11846,-39073,-34573,-34573], rowNum:181},
-    {neg:true, label:'  Juros Bancários / Delmonte',     v:[0,0,0,0,0,0,0,0], rowNum:182},
-    {neg:true, label:'  Investimentos',                  v:[-9579,-8030,-8010,-9322,-8448,-4125,-20625,-37125], rowNum:183},
-    {neg:true, label:'  Retiradas',                      v:[-7741,0,0,0,0,0,-8225,-10680]},
-    {neg:true, label:'  Simples Nacional Parcelamento',  v:[-2547,0,-756,0,0,0,0,0]},
-    {bold:true,label:'Saldo Final',                      v:[-91023,-125969,-146890,-91834,-116259,-165953,-19588,-268440], highlight:'red', rowNum:186},
+  "nome": "ESM/AMJU Renovadora de Pneus Ltda",
+  "periodo": "Janeiro–Agosto 2026",
+  "meses": [
+    "Jan",
+    "Fev",
+    "Mar",
+    "Abr",
+    "Mai",
+    "Jun",
+    "Jul",
+    "Ago"
   ],
-  insights: {
-    '-1': {
-      title: 'Análise · ESM/AMJU · Visão Geral Jan–Ago',
-      insights: [
-        {tag:'r', text:'Saldo final negativo nos 8 meses — déficit acumulado de ~R$1,03 milhão no período até aqui, o maior do grupo'},
-        {tag:'a', text:'Julho e agosto foram os extremos do período até aqui: julho teve o único EBITDA positivo (+R$43,8k) e o melhor saldo (−R$19,6k); agosto teve o pior EBITDA (−R$186,1k) e o pior saldo (−R$268,4k)'},
-        {tag:'a', text:'CMV Total de 49,94% em julho (o melhor até aqui) e 65,16% em agosto (o 2º pior)'},
-        {tag:'a', text:'Ressalva sobre o CMV: em julho e agosto as unidades tiveram sérias dificuldades no controle dos materiais de consumo da produção — preços de custo incorretos, entrada de nota e conversão incorretas, e necessidade de requisição manual para conferir com o lançado no sistema, que mesmo assim não bate. Na ESM/AMJU o problema foi ainda mais grave'},
-        {tag:'a', text:'Somando julho e agosto, o EBITDA médio fica em −R$71,1k/mês, melhor que a média do 1º semestre (−R$100,6k) — com o controle de materiais comprometido, parte do custo pode ter sido lançada no mês errado'},
-        {tag:'r', text:'Juros de Empréstimos saíram de R$4,5k/mês (jan–abr) para R$34,6k–39,1k desde junho (Lucanel) — R$108,2k em 3 meses'},
-        {tag:'r', text:'Despesas Administrativas de julho (R$121,3k) e agosto (R$119,0k) são as duas maiores do período até aqui'},
-        {tag:'a', text:'Processo Trabalhista aparece em todos os meses e soma R$55,2k no período até aqui'},
+  "recBruta": [
+    765462.41,
+    550220.83,
+    709972.6,
+    746896.5,
+    790438.19,
+    660499.01,
+    984726.57,
+    675906.36
+  ],
+  "recLiq": [
+    590698.25,
+    412450.7,
+    537896.82,
+    580969.26,
+    598894.73,
+    501579.0,
+    765361.08,
+    484011.15
+  ],
+  "margem": [
+    135292.41,
+    65785.67,
+    65081.48,
+    126197.66,
+    120373.72,
+    76955.74,
+    259822.21,
+    21901.95
+  ],
+  "saldo": [
+    -91023.41,
+    -125969.05,
+    -146889.52,
+    -91834.35,
+    -116259.01,
+    -165953.28,
+    -26788.3,
+    -270689.78
+  ],
+  "cmvOTR": [
+    57.14,
+    71.22,
+    67.18,
+    65.52,
+    61.51,
+    62.47,
+    47.91,
+    65.46
+  ],
+  "cmvCarga": [
+    64.76,
+    61.44,
+    66.95,
+    60.23,
+    62.51,
+    69.71,
+    56.15,
+    82.32
+  ],
+  "cmvTotal": [
+    58.65,
+    61.83,
+    66.59,
+    59.33,
+    59.51,
+    63.81,
+    50.67,
+    65.49
+  ],
+  "margemPct": [
+    17.67,
+    11.96,
+    9.17,
+    16.9,
+    15.23,
+    11.65,
+    26.39,
+    3.24
+  ],
+  "recLiqWF": [
+    590698.25,
+    412450.7,
+    537896.82,
+    580969.26,
+    598894.73,
+    501579.0,
+    765361.08,
+    484011.15
+  ],
+  "cmvWF": [
+    -448967.66,
+    -340222.47,
+    -472794.4,
+    -443114.5,
+    -470355.01,
+    -421431.86,
+    -499001.75,
+    -442682.45
+  ],
+  "margemWF": [
+    135292.41,
+    65785.67,
+    65081.48,
+    126197.66,
+    120373.72,
+    76955.74,
+    259822.21,
+    21901.95
+  ],
+  "despComWF": [
+    -94370.78,
+    -65561.83,
+    -96093.27,
+    -93956.41,
+    -113766.06,
+    -92829.49,
+    -101892.67,
+    -91166.19
+  ],
+  "despAdmWF": [
+    -107577.82,
+    -107015.18,
+    -102611.47,
+    -110253.53,
+    -102572.17,
+    -106881.28,
+    -121294.21,
+    -119047.29
+  ],
+  "resOpWF": [
+    -66656.19,
+    -106791.34,
+    -133623.26,
+    -78012.28,
+    -95964.51,
+    -122755.03,
+    36635.33,
+    -188311.53
+  ],
+  "ebitdaVals": [
+    -66656.19,
+    -106791.34,
+    -133623.26,
+    -78012.28,
+    -95964.51,
+    -122755.03,
+    36635.33,
+    -188311.53
+  ],
+  "ebitdaPct": [
+    -8.71,
+    -19.41,
+    -18.82,
+    -10.44,
+    -12.14,
+    -18.59,
+    3.72,
+    -27.86
+  ],
+  "fixData": {
+    "0": {
+      "vals": [
+        107578,
+        94371,
+        9579,
+        4500
       ],
-      recs: [
-        {t:'Estruturar um almoxarifado responsável pelo controle dos materiais de produção.', d:'Na ESM/AMJU a falta de controle é a mais grave do grupo. Sem isso, não dá para saber qual é a margem real da unidade.'},
-        {t:'Mapear o impacto dos juros da Lucanel no caixa.', d:'Os juros já custam ~R$35k/mês — perto de um terço da despesa administrativa. Avaliar prazo e alternativas de renegociação.'},
-        {t:'Rever o patamar das Despesas Administrativas.', d:'Acima de R$119k/mês nos dois últimos meses, com viagens, IPVA e consultorias por percentual em alta.'},
-        {t:'Acompanhar o encerramento do Processo Trabalhista.', d:'Custo recorrente que já soma R$55,2k no ano.'},
+      "total": 216028,
+      "gap": 91023,
+      "label": "Janeiro"
+    },
+    "1": {
+      "vals": [
+        107015,
+        65562,
+        8030,
+        4500
+      ],
+      "total": 185107,
+      "gap": 125969,
+      "label": "Fevereiro"
+    },
+    "2": {
+      "vals": [
+        102611,
+        96093,
+        8010,
+        4500
+      ],
+      "total": 211214,
+      "gap": 146890,
+      "label": "Março"
+    },
+    "3": {
+      "vals": [
+        110254,
+        93956,
+        9322,
+        4500
+      ],
+      "total": 218032,
+      "gap": 91834,
+      "label": "Abril"
+    },
+    "4": {
+      "vals": [
+        102572,
+        113766,
+        8448,
+        11846
+      ],
+      "total": 236632,
+      "gap": 116259,
+      "label": "Maio"
+    },
+    "5": {
+      "vals": [
+        106881,
+        92829,
+        4125,
+        39073
+      ],
+      "total": 242908,
+      "gap": 165953,
+      "label": "Junho"
+    },
+    "6": {
+      "vals": [
+        121294,
+        101893,
+        20625,
+        34573
+      ],
+      "total": 278385,
+      "gap": 26788,
+      "label": "Julho"
+    },
+    "7": {
+      "vals": [
+        119047,
+        91166,
+        37125,
+        34573
+      ],
+      "total": 281911,
+      "gap": 270690,
+      "label": "Agosto"
+    },
+    "-1": {
+      "vals": [
+        877252,
+        749636,
+        105264,
+        138065
+      ],
+      "total": 1870217,
+      "gap": 1035407,
+      "label": "Somatório Jan–Ago"
+    }
+  },
+  "comments": {
+    "6": {
+      "Jun": "BRUTO - 395.656,90"
+    },
+    "7": {
+      "Fev": "DESCONTO - 2.050,00"
+    },
+    "8": {
+      "Jan": "PÓ DE RASPA - 2.000,00",
+      "Fev": "PÓ DE RASPA - 2.880,00"
+    },
+    "10": {
+      "Jun": "BRUTO - 255.820"
+    },
+    "13": {
+      "Mar": "RECEITA TOTAL ESM = 542.762 (DESCONTO = 5.294,00)\n=537.468,00",
+      "Mai": "DESCONTO ABATIDO = 6.123,00",
+      "Jul": "DESCONTO - 7.322,00\nRECLAMAÇAO - 8.626,00",
+      "Ago": "RECLAMAÇÃO - 25.036,00\nDESCONTO - 3.607,00"
+    },
+    "29": {
+      "Jan": "213 PNEUS - 8.634,20KG\n42 PNEUS - 1.377,2KG\nTOTAL = 258 PNEUS - 10.011,40 KG",
+      "Fev": "64 PNEUS - 2.247KG\n78 PNEUS - 2.840KG\nTOTAL = 142 PNEUS - 5.087KG",
+      "Mar": "39 PNEUS - 4.363 KG\n166 PNEUS - 5.329,70KG\nTOTAL = 205 PNEUS\n9.692,7 KG",
+      "Abr": "4 PNEUS - 82,5KG\n350 PNEUS - 11.353,50KG\nTOTAL = 354 PNEUS\n11.436KG",
+      "Mai": "469 PNEUS\n12.450KG\n149.411",
+      "Jun": "359 PNEUS\n11.298,90KG",
+      "Jul": "420 PNEUS\n11.909,01 KG",
+      "Ago": "337 PNEUS\n8.449,50 KG"
+    },
+    "35": {
+      "Jan": "Arlindo da Silva - 2.839,19",
+      "Fev": "ARLINDO DA SILVA - 315,23\nJERRE - 2.845,24\nTIAGO - 2.845,24",
+      "Mar": "Antonio Gonçalo - 3.152,27\nManoel Da Silva - 3.152,27\nJerre dos Santos  - 315,23\nTiago José - 315,23",
+      "Abr": "DIOMAR - 3.152,27\nDEIVID - 3.152,27",
+      "Jun": "JOSÉ RAIMUNDO - 2.828,80\nSILVERIO DE JESUS - 3.152,27"
+    },
+    "42": {
+      "Jan": "3 PNEUS - 223 KG\n1 PNEU - 69KG",
+      "Fev": "2 PNEUS - 76KG\n1 PNEUS - 35,50KG",
+      "Mar": "3 PNEUS - 122 KG\n3 PNEUS - 55KG",
+      "Abr": "1 PNEU - 21KG\n2 PNEUS - 40,50 KG\nTOTAL = 3 PNEUS\n61,5KG",
+      "Mai": "4 PNEUS\n110,50KG",
+      "Jun": "6 PNEUS\n143KG",
+      "Jul": "7 PNEUS\n162,51 KG",
+      "Ago": "13 PNEUS\n299,50 KG"
+    },
+    "43": {
+      "Mar": "Walase Celestino - 8.267,00\nErenildo De Souza - 8.901,09"
+    },
+    "44": {
+      "Mai": "DIÁRIAS -\nWALASE - 1.650,00\nADRIEL - 1.050,00\nDEIVIDE - 100,00\nJERRE - 100,00\nSILVERIO - 100,00\nTHIAGO - 100,00",
+      "Jun": "DIÁRIA DE PRODUÇÃO -",
+      "Jul": "DIARIAS DE PRODUÇÃO - 2.278,92",
+      "Ago": "DIARIAS DE PRODUÇÃO - 1.295,10"
+    },
+    "51": {
+      "Jan": "1 PNEU -\n503 PNEUS - 263,65 POR BANDA",
+      "Fev": "401 PNEUS -107.452,55\n3 PNEUS - 671,73\n267,63 POR BANDA",
+      "Mar": "10 PNEUS - 378,59 POR BANDA\n464 PNEUS - 261,59 POR BANDA\nTOTAL = 474 PNEUS\n274,05 POR BANDA",
+      "Abr": "431 PNEUS - 117.606,13\n272,86 POR BANDA",
+      "Mai": "466 PNEUS - 127.485,83\n273,57 POR BANDA",
+      "Jun": "361 PNEUS\n286,19 POR BANDA",
+      "Jul": "565 PNEUS\n283,67 POR BANDA",
+      "Ago": "380 PNEUS\n326,23 POR BANDA"
+    },
+    "57": {
+      "Jan": "Eliel de Jesus - 2.845,31",
+      "Fev": "ELIEL - 315,23",
+      "Mar": "Ricardo Batista - 3.152,27",
+      "Jun": "MARCOS SAMPAIO - 3.152,27",
+      "Ago": "EDSON CARLOS - 495,75\nISRAEL - 420,31\nROBSON - 3047,19"
+    },
+    "64": {
+      "Jan": "4 PNEUS",
+      "Fev": "1 PNEU",
+      "Mar": "2 PNEUS",
+      "Abr": "5 PNEUS - 1.306,11",
+      "Mai": "6 PNEUS - 1.646,66",
+      "Jun": "1 PNEU",
+      "Jul": "5 PNEUS - 1.410,70",
+      "Ago": "20 PNEUS - 6.227,74"
+    },
+    "65": {
+      "Mar": "Edimar Dias - 13.287,00",
+      "Mai": "ADRIEL DE JESUS - 7.091,00"
+    },
+    "68": {
+      "Mai": "EDSON CARLOS - 100,00",
+      "Jul": "DIARIAS DE PRODUÇÃO - 1.921,08",
+      "Ago": "DIARIAS DE PRODUÇÃO - 954,90"
+    },
+    "82": {
+      "Jan": "Amauri - 1.470,00\nJosé Carlos - 980,00\nReginaldo - 500,00\nAri Robério - 800,00",
+      "Fev": "AMAURI - 1.010,00\nJOSE CARLOS - 910,00\nARI ROBERIO - 720,00",
+      "Mar": "AMAURI - 1.260,00\nJOSE CARLOS - 1.780,00\nARI ROBERIO - 960,00",
+      "Abr": "AMAURI - 1.290,00\nJOSE CARLOS - 1.810,00\nARI ROBERIO - 760,00",
+      "Mai": "AMAURI - 1.050,00\nJOSE CARLOS - 1.900,00\nROGERIO - 1.300,00\nARI ROBERIO - 800,00",
+      "Jun": "AMAURI - 580,00\nJOSE CARLOS - 2.000,00\nGILMAR - 1.036,00\nARI ROBERIO - 880,00\nROGÉRIO - 1.170,00",
+      "Jul": "AMAURI - 1.610,00\nGILMAR - 552,00\nJOSE CARLOS - 1.810,00\nARI - 560,00\nROGERIO -1.300,00",
+      "Ago": "AMAURI - 1.310,00\nJOSE CARLOS - 1.310,00\nROGERIO - 1.560,00\nARI - 800,00\nWANDERSON - 560,00"
+    },
+    "84": {
+      "Mar": "MECANICO - 700,00 (STRADA RDA",
+      "Mai": "VARIADOS - 11.152,21",
+      "Jun": "DESPESAS VARIADAS",
+      "Jul": "DESPESAS VARIADAS"
+    },
+    "87": {
+      "Mai": "MARIA DAS DORES - 2.017,24",
+      "Jun": "ALBÉRIO BRASILEIRO - 2.933,33\nAMAURI PEREIRA - 2.998,41"
+    },
+    "97": {
+      "Mai": "EDIMAR - MECANICO - 3.800,00",
+      "Jul": "EDIMAR MECANICO - 3.500,00",
+      "Ago": "EDIMAR MECANICO - 4.300,00"
+    },
+    "117": {
+      "Ago": "DIA DOS PAIS - 190,00"
+    },
+    "126": {
+      "Jan": "Gilmar - 513,00",
+      "Fev": "GILMAR - 394,00\nGILMAR - 700,00",
+      "Mar": "GILMAR - 524,00",
+      "Abr": "ANTONIO - 1.879,15\nGILMAR - 1.022,30",
+      "Jul": "ANTONIO - 1.000,00\nEMERSON - 1.700,00\nEMERSON - 1.700,00\nEMERSON - 1.700,00\nEMERSON - 42,48",
+      "Ago": "EMERSON - 5.206,80\nABECIO - 2.700,00"
+    },
+    "133": {
+      "Jun": "MARIA DAS DORES - 144,00"
+    },
+    "137": {
+      "Abr": "ALANE RODRIGUES  - 1.940,50",
+      "Mai": "JNT FARDAMENTOS - 540,00"
+    },
+    "141": {
+      "Jul": "LICENCIAMENTO RDB4E24 (ONIX) - 3350,00",
+      "Ago": "RDF8B34 - 2.815,01\nRDI0F33 - 4.800,00\nRDQ3B61 - 2.626,47\nRDE4A01 - 2.183,64"
+    },
+    "145": {
+      "Jan": "RAONIR - 700,00\nRAONIR - 700,00\nADV - 1.071,74",
+      "Fev": "RAONIR - 700,00\nRAONIR - 700,00\nADV - 1.110,26",
+      "Mar": "ADV - 1.080,30\nRAONNI - 700,00\nRAONNI - 700,00",
+      "Abr": "RAONIR - 700,00\nRAONIR - 700,00\nADV - 1.073,88",
+      "Mai": "ADV - 1.071,74\nRAONNI - 700,00\nRAONNI - 700,00",
+      "Jun": "RAONIR - 700,00",
+      "Jul": "RAONNI - 700,00\nRAONNI - 700,00\nADV - 1.071,74",
+      "Ago": "RAONNI - 700,00\nRAONNI - 700,00\nADV - 1.071,74"
+    },
+    "150": {
+      "Jan": "MERCADO LIVRE -32,56\nRONNY MARCIO - 300,00\nLIVIA MARIA - 195,00",
+      "Fev": "RONNY MARCIO - 150,00\nPERBOARE - 285,00\nMERCADO LIVRE - 32,56",
+      "Mar": "MERCADO LIVRE - 32,56",
+      "Abr": "MERCADO LIVRE - 32,56\nRONNY MARCIO - 200,00"
+    },
+    "154": {
+      "Fev": "AMANDA - 1.027,00",
+      "Mar": "Marcone - 6.390,00"
+    },
+    "157": {
+      "Jan": "TRT 5A REGIÃO - 4.000,00\nJOÃO MACÁRIO - 3.524,19",
+      "Fev": "TRT 5A REGIÃO - 4.000,00\nJOÃO MACÁRIO - 3.524,19",
+      "Mar": "TRT 5A REGIÃO - 4.000,00\nJOÃO MACÁRIO - 3.524,19",
+      "Abr": "TRT 5A REGIÃO - 4.000,00\nJOÃO MACÁRIO - 3.524,19",
+      "Mai": "TRT 4° REGIÃO - 4.000,00",
+      "Jun": "TRT 5° FEGIÃO - 4.000,00\nJOÃO MACARIO - 3.524,19\nJOÃO MACÁRIO - 3.524,19",
+      "Jul": "TRT 5ª REGIAO - 2.603,05\nTRT 5ª REGIAO - 4.000,00",
+      "Ago": "TRT 5* REGIÃO"
+    },
+    "165": {
+      "Jan": "SEG BAHIA SISTEMA DE ALARMES - 357,99"
+    },
+    "166": {
+      "Jan": "ECOTONO - 948,50\nCUARELLI - 1.500,00\nNIT - 290,00\nINSTITUTO EUVADO - 70,00\nECOTONO - 938,60",
+      "Fev": "NIT - 175,00\nINST EUVADO - 70,00\nECOTONO - 968,41\nECOTONO - 960,18",
+      "Mar": "EDIMAR - 2.000,00\nECOTONO - 928,70\nNIT - 175,00\nINST EUV LOD - 70,01\nECOTONO - 948,50",
+      "Abr": "CASCALHOS E ATERROS - 2.500,00\n(GUIMARAES DA SILVA)\nECOTONO - 928,70\nNIT - 175,00\nECOTONO - 908,90\nRECARGA DE CARTUCHOS - 260,00",
+      "Mai": "DIARISTA - ALINE - 240,00\nOSVALDO -  480,00\nOSLVADO (RENOVAÇÃO ALVARA DE FUNCIONAMENTO) - 250,00\nECOTONO - 899,00\nNIT - 175,00\nSAFE CHECK - 203,00\nFRANCISCO ( REF A PRODUÇÃO DE MAT DE LIGAÇÃO) - 409,50\nRECARGA DE CARTUCHO - 325,00\nECOTONO - 928,70\nOSLVADO (ALVARA) - 250,00\nASENSE - 629,93",
+      "Jun": "CONSULTORIA CAIQUE - 600,45\nECOTONO - 918.40\nEDIMAR - 3.900,00\nECOTONO - 908,90\nDIARIA DE LIMPEXA - 120,00",
+      "Jul": "CONSULTORIA CAIQUE - 770,31\nECOTONO - 918,80\nOSVALDO - 400,00\nECOTONO - 918,80\nNIT - 175,00\nNIT - 175,00\nLIVIA (MANUTENÇÃO DE CARTUCHOS) - 295,00\nLIVIA (RECARGA MENSAL DE CARTUCHOS) - 150,00\nLIVIA - 295,00",
+      "Ago": "CONSULTORIA CAIQUE - 530,78\nECOTONO - 908,90\nECOTONO - 938,60\nNIT - 175,00\nLIVIA - 225,00"
+    },
+    "168": {
+      "Jan": "DAJE - 41,78\nCUSTAS JUDICIAIS - 692,82",
+      "Fev": "TAXA - MEIO AMBIENTE - 6.935,19\nTAXA - MEIO AMBIENTE - 6.935,19\nLICENÇA AMBIENTAL",
+      "Mar": "DAE HONORARIO EXTRA JUDICIAL - 165,12\nDAE HONORARIO EXTRA JUDICIAL - 170,30\nDAJE - 270,22\nDAJE - 270,22",
+      "Abr": "DAM TFF - 985,92\nLICENÇA MEIO AMBIENTE - 600,00\nDAM TFF - 1.971,85\nMEIO AMBIENTE - 600,00",
+      "Mai": "TFF - 1.971,85",
+      "Jun": "TFF - 985,92\nDAJE - 78,30\nDAJE - 291,50\nCARTORIO -98,40\nTFF - 1.971,85",
+      "Jul": "CARTORIO - 1.000,46",
+      "Ago": "TAXAS CARTORIO - 2.452,12"
+    },
+    "181": {
+      "Fev": "CAIXA ECONO - 6.647,97"
+    },
+    "182": {
+      "Mai": "LUCANEL - 4.323,25\nLUCANEL - 3.023,00\nJ.A - 4.500,00",
+      "Jun": "LUCANEL - 4.323,25\nLUCANEL - 3.023,00\nLUCANEL - 27.227,00\nJ A - 4.500,00",
+      "Jul": "LUCANEL - 27.227,00\nLUCANEL - 4.323,25\nLUCANEL - 3.023,00"
+    },
+    "184": {
+      "Jan": "VEICULOS - 1.588,90\nMAQ E EQUIP - 3.666,69\nJ.A = 4.323,25",
+      "Fev": "INSTALAÇÕES - 39,80\nJ.A - 4.323,25\nMAQ E EQUIPA - 3.663,69",
+      "Mar": "J.A - 4.323,25\nMAQ E EQUIP - 3.666,69",
+      "Abr": "J.A - 4.323,25\nVEICULOS - 1.618,98\nVEICULOS - 1.581,48\nVEICULOS - 1.798,36",
+      "Mai": "CLAUDENIR - 4.125,00",
+      "Jun": "CLAUDENIR - 4.125,00",
+      "Jul": "CLAUDENIR - 5.500,00\nCLAUDENIR - 5.500,00\nCLAUDENIR - 5.500,00\nCLAUDENIR - 4.125,00",
+      "Ago": "CLAUDENIR - 4.125,00\nCLAUDENIR - 5.500,00\nCLAUDENIR - 5.500,00\nCLAUDENIR - 5.500,00\nCLAUDENIR - 5.500,00\nCLAUDENIR - 5.500,00\nCLAUDENIR - 5.500,00"
+    },
+    "187": {
+      "Mai": "JUROS - 25.910,91\nDESP TIT DESCON - 4.429,59\nJUROS - 8.498,01"
+    }
+  },
+  "dre": [
+    {
+      "g": true,
+      "label": "RECEITA",
+      "v": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
-    '0': {
-      title: 'Análise · ESM/AMJU · Janeiro',
-      insights: [
-        {tag:'g', text:'Receita bruta de R$765.462 — OTR de R$386,3k e Carga de R$352,4k'},
-        {tag:'g', text:'Margem de contribuição de 17,68%, com CMV OTR de 57,14% e CMV Carga de 64,76%'},
-        {tag:'r', text:'EBITDA de −R$66.656 (−8,71%): despesas comerciais (R$94,4k) e administrativas (R$107,6k) somam R$202,0k e superam a margem de R$135,3k'},
-        {tag:'a', text:'Saldo final de −R$91.023, com juros (R$4,5k), investimentos (R$9,6k) e retiradas (R$7,7k)'},
-        {tag:'a', text:'Despesas comerciais de 12,3% da receita — comissões (R$36,4k) e combustíveis (R$33,2k) são os maiores itens'},
+    {
+      "label": "Receita Recapagem OTR",
+      "v": [
+        359452.33,
+        163124,
+        318424,
+        330793.34,
+        374722.67,
+        353698.4,
+        488893.2,
+        320187.08
       ],
-      recs: [
-        {t:'Manter a receita bruta acima de R$750k.', d:'Com a estrutura fixa de ~R$200k/mês, é o patamar mínimo para aproximar o EBITDA do equilíbrio.'},
-        {t:'Usar o CMV OTR de 57,14% como referência.', d:'Mapear o mix de produção e o custo da borracha (R$120,1k) que sustentaram esse resultado.'},
-        {t:'Revisar a estrutura de despesas comerciais.', d:'R$94,4k para R$765k de receita (12,3%). Avaliar o custo-benefício de cada linha.'},
+      "rowNum": 3
+    },
+    {
+      "label": "Receita Duplagem OTR",
+      "v": [
+        21981.67,
+        22330,
+        24856,
+        25740,
+        18586.66,
+        27989.99,
+        26355.71,
+        20876
+      ],
+      "rowNum": 4
+    },
+    {
+      "label": "Receita Conserto OTR",
+      "v": [
+        4866,
+        4694,
+        8054,
+        7944.66,
+        11116.67,
+        13968.49,
+        8694.09,
+        9870.92
+      ],
+      "rowNum": 5
+    },
+    {
+      "bold": true,
+      "label": "Total Receita OTR",
+      "v": [
+        386300,
+        190148,
+        351334,
+        364478,
+        404426.0,
+        392000.31,
+        523943.0,
+        350934
+      ],
+      "rowNum": 6
+    },
+    {
+      "label": "Receita Recapagem Carga",
+      "v": [
+        340630,
+        325675,
+        350660,
+        333450,
+        353965,
+        254036,
+        438745,
+        258141
+      ],
+      "rowNum": 7
+    },
+    {
+      "label": "Receita Produto",
+      "v": [
+        2000,
+        2880,
+        50,
+        2432,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rowNum": 8
+    },
+    {
+      "label": "Receita Conserto Carga",
+      "v": [
+        9783,
+        4760,
+        2920,
+        3330,
+        520,
+        1784,
+        2846,
+        562
+      ],
+      "rowNum": 9
+    },
+    {
+      "bold": true,
+      "label": "Total Receita Carga",
+      "v": [
+        352413,
+        333315,
+        353630,
+        339212,
+        354485,
+        253261.8,
+        441591,
+        258703
+      ],
+      "rowNum": 10
+    },
+    {
+      "label": "Outras Receitas",
+      "v": [
+        21460.63,
+        21375.22,
+        0,
+        38757.2,
+        27220,
+        10638,
+        21790.39,
+        64755.84
+      ],
+      "rowNum": 11
+    },
+    {
+      "label": "Recuperação de Despesas",
+      "v": [
+        5288.78,
+        5382.61,
+        5008.6,
+        4449.3,
+        4307.19,
+        4598.9,
+        4724.18,
+        5120.52
+      ],
+      "rowNum": 12
+    },
+    {
+      "bold": true,
+      "label": "Receita de Vendas Bruta",
+      "v": [
+        765462.41,
+        550220.83,
+        709972.6,
+        746896.5,
+        790438.19,
+        660499.01,
+        984726.57,
+        675906.36
+      ],
+      "highlight": "blue",
+      "rowNum": 13
+    },
+    {
+      "neg": true,
+      "bold": true,
+      "label": "Impostos Totais",
+      "v": [
+        -174764.16,
+        -137770.13,
+        -172075.78,
+        -165927.24,
+        -191543.46,
+        -158920.01,
+        -219365.49,
+        -191895.21
+      ],
+      "rowNum": 14
+    },
+    {
+      "neg": true,
+      "label": "  PIS/COFINS/CSLL/IRPJ",
+      "v": [
+        -129145.79,
+        -91258.2,
+        -123571.42,
+        -122930.53,
+        -133037.1,
+        -113114.45,
+        -167974.56,
+        -106237.06
+      ],
+      "rowNum": 16
+    },
+    {
+      "neg": true,
+      "label": "  Encargos Sociais ESM",
+      "v": [
+        -24710.02,
+        -25155.31,
+        -23595.68,
+        -21112.88,
+        -22439.07,
+        -23572.28,
+        -25128.23,
+        -27035.4
+      ],
+      "rowNum": 18
+    },
+    {
+      "neg": true,
+      "label": "  ICMS Antecipação Parcial",
+      "v": [
+        -20908.35,
+        -21356.62,
+        -24908.68,
+        -21883.83,
+        -36067.29,
+        -22233.28,
+        -26262.7,
+        -58622.75
+      ],
+      "rowNum": 19
+    },
+    {
+      "bold": true,
+      "label": "Receita de Vendas Líquida",
+      "v": [
+        590698.25,
+        412450.7,
+        537896.82,
+        580969.26,
+        598894.73,
+        501579.0,
+        765361.08,
+        484011.15
+      ],
+      "highlight": "blue",
+      "rowNum": 21
+    },
+    {
+      "g": true,
+      "label": "CMV",
+      "v": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
-    '1': {
-      title: 'Análise · ESM/AMJU · Fevereiro',
-      insights: [
-        {tag:'r', text:'Pior receita bruta do período até aqui: R$550.221 (−28,1% vs. janeiro)'},
-        {tag:'r', text:'Receita OTR caiu para R$190,1k (−50,8% vs. janeiro)'},
-        {tag:'r', text:'CMV OTR subiu para 71,22% e a margem de contribuição caiu para 11,96%'},
-        {tag:'r', text:'EBITDA de −R$106.791 (−19,41%) e saldo final de −R$125.969 — os piores do período até aqui'},
-        {tag:'a', text:'Despesas administrativas mantidas em R$107,0k com receita 28% menor; taxas ambientais somaram R$13,9k'},
-        {tag:'g', text:'Despesas comerciais caíram para R$65,6k (−30,5% vs. janeiro)'},
+    {
+      "neg": true,
+      "bold": true,
+      "label": "CMV Total",
+      "v": [
+        -448967.66,
+        -340222.47,
+        -472794.4,
+        -443114.5,
+        -470355.01,
+        -421431.86,
+        -499001.75,
+        -442682.45
       ],
-      recs: [
-        {t:'Identificar a causa da queda de fevereiro.', d:'−28% de receita em um mês: separar sazonalidade, perda de clientes e problema operacional.'},
-        {t:'Criar um plano de contingência para meses fracos.', d:'Com custos fixos de ~R$170–200k/mês, receita abaixo de R$600k gera déficit acima de R$100k.'},
-        {t:'Analisar a sazonalidade histórica.', d:'Se fevereiro é estruturalmente fraco, o orçamento deve prever e compensar nos meses mais fortes.'},
+      "rowNum": 23
+    },
+    {
+      "neg": true,
+      "bold": true,
+      "label": "  CMV OTR Total",
+      "v": [
+        -220730.1,
+        -135429.75,
+        -236035.05,
+        -238794.08,
+        -248749.65,
+        -244878.37,
+        -251026.5,
+        -229726.93
+      ],
+      "rowNum": 25
+    },
+    {
+      "neg": true,
+      "label": "    Borracha MDB",
+      "v": [
+        -120136.8,
+        -62223.52,
+        -116312.4,
+        -137232,
+        -149411.16,
+        -135586.8,
+        -142908.12,
+        -101394
+      ],
+      "rowNum": 29
+    },
+    {
+      "neg": true,
+      "label": "    Bônus de Produção OTR",
+      "v": [
+        -4677.23,
+        -3789.38,
+        -4946.25,
+        -6726.95,
+        -9245.8,
+        -7971.55,
+        -7697.75,
+        -10224
+      ],
+      "rowNum": 30
+    },
+    {
+      "neg": true,
+      "label": "    Energia OTR",
+      "v": [
+        -18179.67,
+        -11657.17,
+        -18989.62,
+        -12358.35,
+        -14153.39,
+        -21539.67,
+        -8265.52,
+        -17176.93
+      ],
+      "rowNum": 33
+    },
+    {
+      "neg": true,
+      "label": "    Fretes OTR",
+      "v": [
+        -492.06,
+        -53.78,
+        -1251.81,
+        -6288.94,
+        -594.08,
+        -1110.27,
+        -367.21,
+        -4229.24
+      ],
+      "rowNum": 34
+    },
+    {
+      "neg": true,
+      "label": "    Férias OTR",
+      "v": [
+        -2839.19,
+        -6005.71,
+        -6935,
+        -6304.54,
+        0,
+        -5981.07,
+        0,
+        0
+      ],
+      "rowNum": 35
+    },
+    {
+      "neg": true,
+      "label": "    FGTS OTR",
+      "v": [
+        -1898.84,
+        -1934.69,
+        -1558.16,
+        -1458.76,
+        -1282.74,
+        -1471.82,
+        -1433.79,
+        -1772.34
+      ],
+      "rowNum": 36
+    },
+    {
+      "neg": true,
+      "label": "    Lenha OTR",
+      "v": [
+        -10151.05,
+        -4266.12,
+        -9320.35,
+        -7673.16,
+        -9758.09,
+        -12438.72,
+        -11012.64,
+        -10906.18
+      ],
+      "rowNum": 38
+    },
+    {
+      "neg": true,
+      "label": "    Manchão OTR",
+      "v": [
+        -3240.35,
+        -1499.42,
+        -3052.57,
+        -2598.0,
+        -2513.5,
+        -3892.32,
+        -4109,
+        -2994.28
+      ],
+      "rowNum": 39
+    },
+    {
+      "neg": true,
+      "label": "    Materiais Secundários OTR",
+      "v": [
+        -24470.31,
+        -15111.53,
+        -26118.39,
+        -29739.95,
+        -32933.87,
+        -26517.62,
+        -38323.84,
+        -27905.09
+      ],
+      "rowNum": 40
+    },
+    {
+      "neg": true,
+      "label": "    Manutenção Máquinas OTR",
+      "v": [
+        -3474.71,
+        -1228.17,
+        -3751.39,
+        -1963.24,
+        -1133.22,
+        -469.67,
+        -6121.98,
+        -7459.18
+      ],
+      "rowNum": 41
+    },
+    {
+      "neg": true,
+      "label": "    Reprocessos OTR",
+      "v": [
+        -3532.29,
+        -1373.06,
+        -2180.07,
+        -738,
+        -1326,
+        -1637.26,
+        -1956.5,
+        -3594
+      ],
+      "rowNum": 42
+    },
+    {
+      "neg": true,
+      "label": "    Recisões OTR",
+      "v": [
+        0,
+        0,
+        -17167.64,
+        0,
+        0,
+        0,
+        0,
+        -7378.63
+      ],
+      "rowNum": 43
+    },
+    {
+      "neg": true,
+      "label": "    Serviços de Terceiros OTR",
+      "v": [
+        0,
+        0,
+        0,
+        0,
+        -3100,
+        -7525,
+        -2278.92,
+        -1295.1
+      ],
+      "rowNum": 44
+    },
+    {
+      "neg": true,
+      "label": "    Salários OTR",
+      "v": [
+        -25318.2,
+        -24333,
+        -22133.8,
+        -23357.8,
+        -21317.8,
+        -17364.2,
+        -23994.07,
+        -30633.8
+      ],
+      "rowNum": 45
+    },
+    {
+      "neg": true,
+      "label": "    Vale Transporte OTR",
+      "v": [
+        -2319.4,
+        -1954.2,
+        -2317.6,
+        -2354.4,
+        -1980,
+        -1372.4,
+        -2557.16,
+        -2764.16
+      ],
+      "rowNum": 46
+    },
+    {
+      "neg": true,
+      "bold": true,
+      "label": "  CMV Carga Total",
+      "v": [
+        -228237.56,
+        -204792.72,
+        -236759.35,
+        -204320.42,
+        -221605.36,
+        -176553.49,
+        -247975.25,
+        -212955.52
+      ],
+      "rowNum": 47
+    },
+    {
+      "neg": true,
+      "label": "    Bandas",
+      "v": [
+        -132840.8,
+        -108124.28,
+        -125163.7,
+        -117606.13,
+        -127485.83,
+        -103315.66,
+        -160272.66,
+        -123969.89
+      ],
+      "rowNum": 51
+    },
+    {
+      "neg": true,
+      "label": "    Bônus de Produção Carga",
+      "v": [
+        -3896,
+        -3475.34,
+        -4213.79,
+        -5004,
+        -4410,
+        -2580,
+        -1424,
+        -2092
+      ],
+      "rowNum": 52
+    },
+    {
+      "neg": true,
+      "label": "    Energia Carga",
+      "v": [
+        -16487.89,
+        -20262.79,
+        -19111.54,
+        -11416.85,
+        -12405.8,
+        -13771.27,
+        -6967.65,
+        -12664.86
+      ],
+      "rowNum": 55
+    },
+    {
+      "neg": true,
+      "label": "    Fretes Carga",
+      "v": [
+        -446.27,
+        -93.46,
+        -1259.84,
+        -5809.82,
+        -520.72,
+        -709.84,
+        -309.55,
+        -3118.29
+      ],
+      "rowNum": 56
+    },
+    {
+      "neg": true,
+      "label": "    Férias Carga",
+      "v": [
+        -2845.31,
+        -315.23,
+        -3152.27,
+        0,
+        0,
+        -3152.27,
+        0,
+        -3963.25
+      ],
+      "rowNum": 57
+    },
+    {
+      "neg": true,
+      "label": "    FGTS Carga",
+      "v": [
+        -2309.01,
+        -2258.32,
+        -2051.35,
+        -1799.17,
+        -1736.12,
+        -1777.41,
+        -1860.3,
+        -1675.71
+      ],
+      "rowNum": 58
+    },
+    {
+      "neg": true,
+      "label": "    Lenha Carga",
+      "v": [
+        -9206.4,
+        -7415.48,
+        -9380.2,
+        -7088.59,
+        -8553.21,
+        -7952.62,
+        -9283.41,
+        -8041.32
+      ],
+      "rowNum": 60
+    },
+    {
+      "neg": true,
+      "label": "    Manchão Carga",
+      "v": [
+        -2938.79,
+        -2606.32,
+        -3072.17,
+        -2400.08,
+        -2203.15,
+        -2488.54,
+        -3467,
+        -2207.72
+      ],
+      "rowNum": 61
+    },
+    {
+      "neg": true,
+      "label": "    Materiais Secundários Carga",
+      "v": [
+        -22193.12,
+        -26267.22,
+        -26286.08,
+        -27474.27,
+        -28867.35,
+        -16953.89,
+        -32306.16,
+        -20574.91
+      ],
+      "rowNum": 62
+    },
+    {
+      "neg": true,
+      "label": "    Manutenção Máquinas Carga",
+      "v": [
+        -3151.35,
+        -2134.82,
+        -3775.47,
+        -1813.67,
+        -993.29,
+        -300.28,
+        -5160.69,
+        -5499.79
+      ],
+      "rowNum": 63
+    },
+    {
+      "neg": true,
+      "label": "    Reprocessos Carga",
+      "v": [
+        -855.3,
+        -178.05,
+        -622.84,
+        -1306.11,
+        -1646.66,
+        -200.39,
+        -1410.7,
+        -6227.74
+      ],
+      "rowNum": 64
+    },
+    {
+      "neg": true,
+      "label": "    Recisões Carga",
+      "v": [
+        0,
+        0,
+        -13287.28,
+        0,
+        -7091.31,
+        0,
+        0,
+        0
+      ],
+      "rowNum": 65
+    },
+    {
+      "neg": true,
+      "label": "    Salários Carga",
+      "v": [
+        -28894.38,
+        -29544.47,
+        -22949.48,
+        -20597.98,
+        -23462.18,
+        -21417.98,
+        -21219.11,
+        -20058.27
+      ],
+      "rowNum": 67
+    },
+    {
+      "neg": true,
+      "label": "    Serviço de Terceiros Carga",
+      "v": [
+        0,
+        0,
+        0,
+        0,
+        -100,
+        0,
+        -1921.08,
+        -954.9
+      ],
+      "rowNum": 68
+    },
+    {
+      "neg": true,
+      "label": "    Vale Transporte Carga",
+      "v": [
+        -2172.94,
+        -2116.94,
+        -2433.34,
+        -2003.74,
+        -2129.74,
+        -1933.34,
+        -2372.94,
+        -1906.87
+      ],
+      "rowNum": 69
+    },
+    {
+      "neg": true,
+      "label": "  Custo Venda de Produto",
+      "v": [
+        -6438.18,
+        -6442.56,
+        -20.94,
+        -11657.1,
+        -8166,
+        -3191.4,
+        -6537.12,
+        -19426.75
+      ],
+      "rowNum": 71
+    },
+    {
+      "bold": true,
+      "label": "Margem de Contribuição",
+      "v": [
+        135292.41,
+        65785.67,
+        65081.48,
+        126197.66,
+        120373.72,
+        76955.74,
+        259822.21,
+        21901.95
+      ],
+      "highlight": "green",
+      "rowNum": 72
+    },
+    {
+      "g": true,
+      "label": "DESPESAS",
+      "v": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
-    '2': {
-      title: 'Análise · ESM/AMJU · Março',
-      insights: [
-        {tag:'r', text:'Pior saldo final do período até aqui: −R$146.890'},
-        {tag:'r', text:'CMV Total de 66,59% e CMV Carga de 66,95% — os piores do período até aqui'},
-        {tag:'r', text:'Margem de contribuição de 9,17% e EBITDA de −R$133.623 (−18,82%) — os piores do período até aqui'},
-        {tag:'a', text:'Rescisões no CMV somam R$30,5k (OTR R$17,2k e Carga R$13,3k), além de R$6,4k de rescisões administrativas'},
-        {tag:'g', text:'Receita bruta se recuperou para R$709.973 (+29,0% vs. fevereiro)'},
-        {tag:'a', text:'Tarifas financeiras de R$8,7k, o maior valor do período até aqui'},
+    {
+      "neg": true,
+      "bold": true,
+      "label": "Despesas Comerciais",
+      "v": [
+        -94370.78,
+        -65561.83,
+        -96093.27,
+        -93956.41,
+        -113766.06,
+        -92829.49,
+        -101892.67,
+        -91166.19
       ],
-      recs: [
-        {t:'Mapear a causa do CMV elevado.', d:'66,59% com receita de R$710k: mapear o custo por pneu produzido e o efeito das rescisões.'},
-        {t:'Reduzir o custo de rescisões e turnover.', d:'R$36,8k em rescisões no mês entre produção e administrativo.'},
-        {t:'Converter a recuperação de volume em eficiência.', d:'Março trouxe o volume de volta, mas não a margem.'},
+      "rowNum": 74
+    },
+    {
+      "neg": true,
+      "label": "  Bônus de Produção Com.",
+      "v": [
+        -1005,
+        -540,
+        -402,
+        -1120,
+        -1416,
+        -1208,
+        -1300,
+        -1218
+      ],
+      "rowNum": 79
+    },
+    {
+      "neg": true,
+      "label": "  Combustíveis",
+      "v": [
+        -33218.79,
+        -23532.79,
+        -37714.96,
+        -40978.44,
+        -40635.64,
+        -33359.75,
+        -34911.59,
+        -33282.34
+      ],
+      "rowNum": 80
+    },
+    {
+      "neg": true,
+      "label": "  Comissão de Vendedores",
+      "v": [
+        -36399.42,
+        -21786.18,
+        -30414.5,
+        -30325.69,
+        -33932.39,
+        -29688.55,
+        -37428.67,
+        -23378.96
+      ],
+      "rowNum": 81
+    },
+    {
+      "neg": true,
+      "label": "  Despesas com Viagens Com.",
+      "v": [
+        -3810.64,
+        -2640,
+        -4000,
+        -3860,
+        -5050,
+        -5666,
+        -5832,
+        -5540
+      ],
+      "rowNum": 82
+    },
+    {
+      "neg": true,
+      "label": "  Despesas com Veículos",
+      "v": [
+        -7199.15,
+        -3891.47,
+        -9740.48,
+        -4316.89,
+        -11152.21,
+        -1497.9,
+        -2718.08,
+        -5252.34
+      ],
+      "rowNum": 84
+    },
+    {
+      "neg": true,
+      "label": "  FGTS Comercial",
+      "v": [
+        -607.82,
+        -725.16,
+        -725.16,
+        -725.16,
+        -889.42,
+        -1038.19,
+        -920.87,
+        -1060.82
+      ],
+      "rowNum": 86
+    },
+    {
+      "neg": true,
+      "label": "  Férias Com.",
+      "v": [
+        0,
+        0,
+        0,
+        0,
+        -2017.24,
+        -5931.74,
+        0,
+        0
+      ],
+      "rowNum": 87
+    },
+    {
+      "neg": true,
+      "label": "  Salários Comercial",
+      "v": [
+        -11437.83,
+        -11864.5,
+        -11864.5,
+        -11864.5,
+        -13917.83,
+        -13577.63,
+        -14187.73,
+        -16060.36
+      ],
+      "rowNum": 95
+    },
+    {
+      "neg": true,
+      "label": "  Serviços de Terceiros Com.",
+      "v": [
+        0,
+        0,
+        0,
+        0,
+        -3800,
+        0,
+        -3500,
+        -4300
+      ],
+      "rowNum": 97
+    },
+    {
+      "neg": true,
+      "label": "  Seguros de Veículos",
+      "v": [
+        0,
+        0,
+        -410.74,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rowNum": 98
+    },
+    {
+      "neg": true,
+      "label": "  Vale Transporte Com.",
+      "v": [
+        -692.13,
+        -581.73,
+        -820.93,
+        -765.73,
+        -955.33,
+        -861.73,
+        -1093.73,
+        -1073.37
+      ],
+      "rowNum": 100
+    },
+    {
+      "neg": true,
+      "bold": true,
+      "label": "Despesas Administrativas",
+      "v": [
+        -107577.82,
+        -107015.18,
+        -102611.47,
+        -110253.53,
+        -102572.17,
+        -106881.28,
+        -121294.21,
+        -119047.29
+      ],
+      "rowNum": 101
+    },
+    {
+      "neg": true,
+      "label": "  Aluguel de Imóvel",
+      "v": [
+        -20000,
+        -20000,
+        -20000,
+        -20000,
+        -20000,
+        -20000,
+        -20000,
+        -20000
+      ],
+      "rowNum": 103
+    },
+    {
+      "neg": true,
+      "label": "  Água e Esgoto",
+      "v": [
+        -3313.27,
+        -4567.25,
+        -2758.48,
+        -2146.17,
+        -2538.86,
+        -3377.04,
+        -4152.17,
+        -2926.39
+      ],
+      "rowNum": 108
+    },
+    {
+      "neg": true,
+      "label": "  Assessoria Contábil",
+      "v": [
+        -1621,
+        -1769.15,
+        -1734.47,
+        -1830,
+        -1734.47,
+        -1734.47,
+        -1734.47,
+        -1734.47
+      ],
+      "rowNum": 109
+    },
+    {
+      "neg": true,
+      "label": "  Assessoria Jurídica",
+      "v": [
+        -2222.23,
+        -1704.42,
+        -1853.42,
+        -2354.09,
+        -2436.53,
+        -2528.87,
+        -2909.12,
+        -2206.39
+      ],
+      "rowNum": 110
+    },
+    {
+      "neg": true,
+      "label": "  Assessoria Técnica",
+      "v": [
+        -3030.32,
+        -2324.2,
+        -2527.39,
+        -2824.9,
+        -2923.83,
+        -2809.85,
+        -3232.36,
+        -2451.55
+      ],
+      "rowNum": 111
+    },
+    {
+      "neg": true,
+      "label": "  Assessoria Perfil Gestão",
+      "v": [
+        0,
+        -262.03,
+        0,
+        0,
+        -1107.26,
+        -3002.27,
+        -3851.56,
+        -2653.92
+      ],
+      "rowNum": 112
+    },
+    {
+      "neg": true,
+      "label": "  A S Advocacia",
+      "v": [
+        0,
+        -251.76,
+        0,
+        0,
+        -1063.88,
+        -3002.27,
+        -3851.56,
+        -2653.92
+      ],
+      "rowNum": 113
+    },
+    {
+      "neg": true,
+      "label": "  Asense Consultoria",
+      "v": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -627.41,
+        -804.89,
+        -554.61
+      ],
+      "rowNum": 114
+    },
+    {
+      "neg": true,
+      "label": "  Assistência Médica",
+      "v": [
+        -436.86,
+        -598.13,
+        0,
+        -673.83,
+        0,
+        -538.43,
+        -350.83,
+        -470.28
+      ],
+      "rowNum": 115
+    },
+    {
+      "neg": true,
+      "label": "  Bombeiro Tx",
+      "v": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -3383.51,
+        -329.61
+      ],
+      "rowNum": 116
+    },
+    {
+      "neg": true,
+      "label": "  Brindes",
+      "v": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -190
+      ],
+      "rowNum": 117
+    },
+    {
+      "neg": true,
+      "label": "  Consultoria Empresarial",
+      "v": [
+        -4646.49,
+        -3563.77,
+        -3875.34,
+        -4331.52,
+        -4483.21,
+        -4308.44,
+        -5818.24,
+        -4412.8
+      ],
+      "rowNum": 120
+    },
+    {
+      "neg": true,
+      "label": "  Comissão de Cobrança",
+      "v": [
+        -305.19,
+        -77.75,
+        -82.64,
+        -187.59,
+        0,
+        0,
+        -91.42,
+        -81.42
+      ],
+      "rowNum": 122
+    },
+    {
+      "neg": true,
+      "label": "  Despesas com Viagens Adm.",
+      "v": [
+        -513,
+        -1094,
+        -524,
+        -2901.45,
+        0,
+        0,
+        -6142.48,
+        -7906.8
+      ],
+      "rowNum": 126
+    },
+    {
+      "neg": true,
+      "label": "  Despesas de Cartório",
+      "v": [
+        -82.17,
+        0,
+        0,
+        -83.56,
+        -41.78,
+        0,
+        0,
+        0
+      ],
+      "rowNum": 127
+    },
+    {
+      "neg": true,
+      "label": "  E.P.I",
+      "v": [
+        0,
+        -849.54,
+        0,
+        0,
+        0,
+        -575.23,
+        -439.2,
+        -584.4
+      ],
+      "rowNum": 131
+    },
+    {
+      "neg": true,
+      "label": "  Férias Administrativo",
+      "v": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -144.18,
+        0,
+        0
+      ],
+      "rowNum": 133
+    },
+    {
+      "neg": true,
+      "label": "  FGTS Administrativo",
+      "v": [
+        -433.68,
+        -433.68,
+        -289.68,
+        -343.01,
+        -334.34,
+        -292.56,
+        -337.68,
+        -449.68
+      ],
+      "rowNum": 134
+    },
+    {
+      "neg": true,
+      "label": "  Fardamento",
+      "v": [
+        0,
+        0,
+        0,
+        -1940.5,
+        -2480.5,
+        0,
+        0,
+        -540
+      ],
+      "rowNum": 137
+    },
+    {
+      "neg": true,
+      "label": "  Internet",
+      "v": [
+        -259.8,
+        -260,
+        -265.23,
+        -259.8,
+        -259.8,
+        -263.26,
+        -263.58,
+        -259.8
+      ],
+      "rowNum": 139
+    },
+    {
+      "neg": true,
+      "label": "  IPTU/TFF",
+      "v": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2728.82
+      ],
+      "rowNum": 140
+    },
+    {
+      "neg": true,
+      "label": "  IPVA",
+      "rowNum": 141,
+      "v": [
+        -3360,
+        0,
+        0,
+        -3298.13,
+        -5221.25,
+        0,
+        -3350,
+        -12425.12
       ]
     },
-    '3': {
-      title: 'Análise · ESM/AMJU · Abril',
-      insights: [
-        {tag:'g', text:'Saldo final de −R$91.834 — melhora de 37,5% vs. março, a R$811 do melhor saldo até aqui (janeiro)'},
-        {tag:'g', text:'CMV Carga de 60,23% — o melhor do período até aqui, com queda do Manchão Carga (−22%)'},
-        {tag:'g', text:'Margem de contribuição volta a 16,90%, perto de janeiro (17,68%)'},
-        {tag:'a', text:'Fretes de R$12,1k (OTR R$6,3k e Carga R$5,8k), referentes a compras do período'},
-        {tag:'a', text:'Despesas administrativas de R$110,3k (+7,4%): licenças ambientais (R$4,2k em taxas diversas) e cascalho/aterro (R$2,5k em serviços de terceiros)'},
-        {tag:'r', text:'EBITDA ainda negativo em −R$78.012 (−10,44%) — a estrutura fixa segue acima da margem'},
+    {
+      "neg": true,
+      "label": "  IRPJ",
+      "v": [
+        -170.56,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ],
-      recs: [
-        {t:'Transformar em processo as quedas de custo de abril.', d:'CMV OTR: energia −35% e reprocessos −66%. CMV Carga: manchão −22%.'},
-        {t:'Planejar o volume de compras para diluir fretes.', d:'R$12,1k em fretes em abril, contra ~R$2,5k em março.'},
-        {t:'Crescer a receita OTR.', d:'Cada R$50k de receita OTR adicional gera ~R$17k de margem com o CMV OTR de abril.'},
+      "rowNum": 143
+    },
+    {
+      "neg": true,
+      "label": "  Manutenção Rede/Software",
+      "v": [
+        -2471.74,
+        -2510.26,
+        -2480.3,
+        -2473.88,
+        -2471.74,
+        -2471.74,
+        -2471.74,
+        -2471.74
+      ],
+      "rowNum": 145
+    },
+    {
+      "neg": true,
+      "label": "  Manutenção Instalações",
+      "v": [
+        0,
+        -183,
+        0,
+        0,
+        0,
+        -208.48,
+        0,
+        -202.51
+      ],
+      "rowNum": 147
+    },
+    {
+      "neg": true,
+      "label": "  Manutenção Equipamentos",
+      "v": [
+        -527.56,
+        -467.56,
+        -32.56,
+        -232.56,
+        0,
+        -198.13,
+        0,
+        -200
+      ],
+      "rowNum": 150
+    },
+    {
+      "neg": true,
+      "label": "  Material Uso e Consumo",
+      "v": [
+        -912.6,
+        -1416.57,
+        -1351.19,
+        -2085.59,
+        -1050.14,
+        -967.01,
+        -237.4,
+        -1141.91
+      ],
+      "rowNum": 149
+    },
+    {
+      "neg": true,
+      "label": "  Material de Limpeza",
+      "v": [
+        0,
+        0,
+        0,
+        0,
+        -340.75,
+        -326.4,
+        -550,
+        0
+      ],
+      "rowNum": 151
+    },
+    {
+      "neg": true,
+      "label": "  Processo Trabalhista",
+      "v": [
+        -7524.19,
+        -7524.19,
+        -7524.19,
+        -7524.19,
+        -4000,
+        -11048.38,
+        -6603.05,
+        -3500
+      ],
+      "rowNum": 157
+    },
+    {
+      "neg": true,
+      "label": "  Pro Labore Sócios",
+      "v": [
+        -10101,
+        -7748,
+        -8425,
+        -9416,
+        -9746,
+        -9366,
+        -10775,
+        -8172
+      ],
+      "rowNum": 158
+    },
+    {
+      "neg": true,
+      "label": "  Rateio CSC",
+      "v": [
+        -27835.85,
+        -21211.99,
+        -22495.49,
+        -25125.84,
+        -23042.84,
+        -22328.28,
+        -24920.13,
+        -19129.02
+      ],
+      "rowNum": 152
+    },
+    {
+      "neg": true,
+      "label": "  Reposição Fundo Fixo",
+      "v": [
+        -1371.95,
+        -804.72,
+        -2428.74,
+        -2050.7,
+        -2726.15,
+        -1445.13,
+        -1875.27,
+        -2398.71
+      ],
+      "rowNum": 153
+    },
+    {
+      "neg": true,
+      "label": "  Rescisões Adm.",
+      "v": [
+        0,
+        -1027.2,
+        -6390,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rowNum": 154
+    },
+    {
+      "neg": true,
+      "label": "  Salários Administrativo",
+      "v": [
+        -6721,
+        -5921,
+        -4121,
+        -4121,
+        -3472.6,
+        -4012.93,
+        -4921,
+        -6121
+      ],
+      "rowNum": 160
+    },
+    {
+      "neg": true,
+      "label": "  Segurança Patrimonial",
+      "v": [
+        -357.99,
+        -356.4,
+        -421.34,
+        -356.4,
+        -421.34,
+        -356.4,
+        -356.4,
+        -356.4
+      ],
+      "rowNum": 165
+    },
+    {
+      "neg": true,
+      "label": "  Serviços de Terceiros",
+      "v": [
+        -3747.1,
+        -2173.59,
+        -2122.21,
+        -4772.6,
+        -4790.13,
+        -4620.45,
+        -4097.91,
+        -2778.28
+      ],
+      "rowNum": 166
+    },
+    {
+      "neg": true,
+      "label": "  Taxas Diversas",
+      "v": [
+        -734.6,
+        -13870.38,
+        -875.86,
+        -4157.77,
+        -2117.85,
+        -4811.58,
+        -1000.46,
+        -2452.12
+      ],
+      "rowNum": 168
+    },
+    {
+      "neg": true,
+      "label": "  Tarifas Financeiras",
+      "v": [
+        -3542.47,
+        -2997.2,
+        -8699.72,
+        -3751.4,
+        -2915.2,
+        -495.74,
+        -1519.96,
+        -3292.11
+      ],
+      "rowNum": 170
+    },
+    {
+      "neg": true,
+      "label": "  Tarifas Financeiras DO IT",
+      "v": [
+        -412.28,
+        -354.52,
+        -372.45,
+        -421.73,
+        -459.15,
+        -483.21,
+        -507.04,
+        -507.17
+      ],
+      "rowNum": 171
+    },
+    {
+      "neg": true,
+      "label": "  Telefonia",
+      "v": [
+        0,
+        0,
+        -325.45,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rowNum": 173
+    },
+    {
+      "neg": true,
+      "label": "  Vale Transporte Adm.",
+      "v": [
+        -922.92,
+        -692.92,
+        -635.32,
+        -589.32,
+        -392.57,
+        -537.14,
+        -745.78,
+        -764.34
+      ],
+      "rowNum": 174
+    },
+    {
+      "bold": true,
+      "label": "Resultado Operacional (EBITDA)",
+      "v": [
+        -66656.19,
+        -106791.34,
+        -133623.26,
+        -78012.28,
+        -95964.51,
+        -122755.03,
+        36635.33,
+        -188311.53
+      ],
+      "highlight": "red",
+      "rowNum": 175
+    },
+    {
+      "g": true,
+      "label": "ABAIXO DO EBITDA",
+      "v": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
-    '4': {
-      title: 'Análise · ESM/AMJU · Maio',
-      insights: [
-        {tag:'g', text:'Maior receita bruta do período até aqui: R$790.438 (+5,8% vs. abril)'},
-        {tag:'g', text:'CMV OTR de 61,51% — 2º melhor do período até aqui, atrás só de janeiro (57,14%)'},
-        {tag:'a', text:'CMV Carga sobe para 62,51% (+2,3 pontos) e a margem de contribuição cai 4,6% mesmo com receita maior'},
-        {tag:'r', text:'Despesas comerciais de R$113.766, as maiores do período até aqui — veículos (R$11,2k), férias (R$2,0k) e serviços de terceiros (R$3,8k)'},
-        {tag:'a', text:'Juros de empréstimos sobem de R$4.500 para R$11.846 (Lucanel e J.A)'},
-        {tag:'a', text:'EBITDA de −R$95.965 (−12,14%), o 3º pior do período até aqui, e saldo final de −R$116.259'},
+    {
+      "neg": true,
+      "label": "  Amortização de Empréstimos",
+      "v": [
+        0,
+        -6647.97,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ],
-      recs: [
-        {t:'Rever as despesas comerciais.', d:'R$113,8k, com veículos (+158%) e duas linhas novas (férias e serviços de terceiros, R$5,8k).'},
-        {t:'Mapear a alta do CMV Carga.', d:'62,51% neutralizou o ganho do OTR: a receita subiu 5,8% e a margem caiu 4,6%.'},
-        {t:'Acompanhar o novo patamar de juros.', d:'R$11,8k no mês, contra R$4,5k fixos nos 4 meses anteriores.'},
+      "rowNum": 181
+    },
+    {
+      "neg": true,
+      "label": "  Juros de Empréstimos",
+      "v": [
+        -4500,
+        -4500,
+        -4500,
+        -4500,
+        -11846.25,
+        -39073.25,
+        -34573.25,
+        -34573.25
+      ],
+      "rowNum": 182
+    },
+    {
+      "neg": true,
+      "label": "  Juros Bancários / Delmonte",
+      "v": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rowNum": 183
+    },
+    {
+      "neg": true,
+      "label": "  Investimentos",
+      "v": [
+        -9578.84,
+        -8029.74,
+        -8009.84,
+        -9322.07,
+        -8448.25,
+        -4125,
+        -20625,
+        -37125
+      ],
+      "rowNum": 184
+    },
+    {
+      "neg": true,
+      "label": "  Retiradas",
+      "v": [
+        -7741.08,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -8225.38,
+        -10680
+      ],
+      "rowNum": 185
+    },
+    {
+      "neg": true,
+      "label": "  Simples Nacional Parcelamento",
+      "v": [
+        -2547.3,
+        0,
+        -756.42,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rowNum": 186
+    },
+    {
+      "bold": true,
+      "label": "Saldo Final",
+      "v": [
+        -91023.41,
+        -125969.05,
+        -146889.52,
+        -91834.35,
+        -116259.01,
+        -165953.28,
+        -26788.3,
+        -270689.78
+      ],
+      "highlight": "red",
+      "rowNum": 187
+    }
+  ],
+  "insights": {
+    "0": {
+      "title": "Análise · ESM/AMJU · Janeiro",
+      "insights": [
+        {
+          "tag": "g",
+          "text": "Receita bruta de R$765.462 — OTR de R$386,3k e Carga de R$352,4k"
+        },
+        {
+          "tag": "g",
+          "text": "Margem de contribuição de 17,68%, com CMV OTR de 57,14% e CMV Carga de 64,76%"
+        },
+        {
+          "tag": "r",
+          "text": "EBITDA de −R$66.656 (−8,71%): despesas comerciais (R$94,4k) e administrativas (R$107,6k) somam R$202,0k e superam a margem de R$135,3k"
+        },
+        {
+          "tag": "a",
+          "text": "Saldo final de −R$91.023, com juros (R$4,5k), investimentos (R$9,6k) e retiradas (R$7,7k)"
+        },
+        {
+          "tag": "a",
+          "text": "Despesas comerciais de 12,3% da receita — comissões (R$36,4k) e combustíveis (R$33,2k) são os maiores itens"
+        }
+      ],
+      "recs": [
+        {
+          "t": "Manter a receita bruta acima de R$750k.",
+          "d": "Com a estrutura fixa de ~R$200k/mês, é o patamar mínimo para aproximar o EBITDA do equilíbrio."
+        },
+        {
+          "t": "Usar o CMV OTR de 57,14% como referência.",
+          "d": "Mapear o mix de produção e o custo da borracha (R$120,1k) que sustentaram esse resultado."
+        },
+        {
+          "t": "Revisar a estrutura de despesas comerciais.",
+          "d": "R$94,4k para R$765k de receita (12,3%). Avaliar o custo-benefício de cada linha."
+        }
       ]
     },
-    '5': {
-      title: 'Análise · ESM/AMJU · Junho',
-      insights: [
-        {tag:'r', text:'Pior saldo final do período até aqui: −R$165.953 (13% pior que março)'},
-        {tag:'r', text:'Juros de empréstimos de R$39.073: Lucanel R$34,6k (R$27.227 + R$4.323 + R$3.023) e J.A R$4,5k'},
-        {tag:'r', text:'Receita bruta de R$660.499 (−16,4% vs. maio) — a 2ª menor do período até aqui'},
-        {tag:'r', text:'CMV Carga de 69,71% — o pior do período até aqui para o segmento'},
-        {tag:'a', text:'Margem de contribuição de 11,65% — a 2ª pior do período até aqui, acima só de março'},
-        {tag:'a', text:'Processo trabalhista de R$11,0k, o maior do período até aqui'},
-        {tag:'g', text:'Despesas comerciais caem para R$92,8k (−18,4%), com veículos voltando a R$1,5k'},
+    "1": {
+      "title": "Análise · ESM/AMJU · Fevereiro",
+      "insights": [
+        {
+          "tag": "r",
+          "text": "Pior receita bruta do período até aqui: R$550.221 (−28,1% vs. janeiro)"
+        },
+        {
+          "tag": "r",
+          "text": "Receita OTR caiu para R$190,1k (−50,8% vs. janeiro)"
+        },
+        {
+          "tag": "r",
+          "text": "CMV OTR subiu para 71,22% e a margem de contribuição caiu para 11,96%"
+        },
+        {
+          "tag": "r",
+          "text": "EBITDA de −R$106.791 (−19,41%) e saldo final de −R$125.969 — os piores do período até aqui"
+        },
+        {
+          "tag": "a",
+          "text": "Despesas administrativas mantidas em R$107,0k com receita 28% menor; taxas ambientais somaram R$13,9k"
+        },
+        {
+          "tag": "g",
+          "text": "Despesas comerciais caíram para R$65,6k (−30,5% vs. janeiro)"
+        }
       ],
-      recs: [
-        {t:'Avaliar a renegociação dos juros da Lucanel.', d:'R$39,1k em juros no mês — 24% do déficit. Levar à diretoria financeira prazo e alternativas.'},
-        {t:'Mapear a piora do CMV Carga.', d:'69,71%, o pior do segmento até aqui: separar custo pontual (matéria-prima, mix) de tendência.'},
-        {t:'Comparar junho com fevereiro.', d:'As duas maiores quedas de receita do período: identificar se há padrão sazonal.'},
+      "recs": [
+        {
+          "t": "Identificar a causa da queda de fevereiro.",
+          "d": "−28% de receita em um mês: separar sazonalidade, perda de clientes e problema operacional."
+        },
+        {
+          "t": "Criar um plano de contingência para meses fracos.",
+          "d": "Com custos fixos de ~R$170–200k/mês, receita abaixo de R$600k gera déficit acima de R$100k."
+        },
+        {
+          "t": "Analisar a sazonalidade histórica.",
+          "d": "Se fevereiro é estruturalmente fraco, o orçamento deve prever e compensar nos meses mais fortes."
+        }
       ]
     },
-    '6': {
-      title: 'Análise · ESM/AMJU · Julho',
-      insights: [
-        {tag:'g', text:'Maior receita bruta do período até aqui: R$984.727 (+49,1% vs. junho)'},
-        {tag:'g', text:'EBITDA de +R$43.835 (4,45%) — o único positivo do período até aqui'},
-        {tag:'a', text:'CMV Total de 49,94% — o melhor do período até aqui (OTR 47,17%, Carga 55,41%)'},
-        {tag:'a', text:'Ressalva sobre o CMV: em julho e agosto as unidades tiveram sérias dificuldades no controle dos materiais de consumo da produção — preços de custo incorretos, entrada de nota e conversão incorretas, e necessidade de requisição manual para conferir com o lançado no sistema, que mesmo assim não bate. Na ESM/AMJU o problema foi ainda mais grave'},
-        {tag:'a', text:'Energia de R$15,2k (OTR + Carga), metade da média do 1º semestre (~R$31,7k)'},
-        {tag:'r', text:'Saldo final de −R$19.588: juros (R$34,6k), investimentos (R$20,6k, Claudenir) e retiradas (R$8,2k) consumiram o resultado'},
-        {tag:'r', text:'Despesas administrativas de R$121.294 — as maiores do período até aqui, com viagens (R$6,1k), taxa dos bombeiros (R$3,4k) e consultorias por percentual (R$8,5k)'},
+    "2": {
+      "title": "Análise · ESM/AMJU · Março",
+      "insights": [
+        {
+          "tag": "r",
+          "text": "Pior saldo final do período até aqui: −R$146.890"
+        },
+        {
+          "tag": "r",
+          "text": "CMV Total de 66,59% e CMV Carga de 66,95% — os piores do período até aqui"
+        },
+        {
+          "tag": "r",
+          "text": "Margem de contribuição de 9,17% e EBITDA de −R$133.623 (−18,82%) — os piores do período até aqui"
+        },
+        {
+          "tag": "a",
+          "text": "Rescisões no CMV somam R$30,5k (OTR R$17,2k e Carga R$13,3k), além de R$6,4k de rescisões administrativas"
+        },
+        {
+          "tag": "g",
+          "text": "Receita bruta se recuperou para R$709.973 (+29,0% vs. fevereiro)"
+        },
+        {
+          "tag": "a",
+          "text": "Tarifas financeiras de R$8,7k, o maior valor do período até aqui"
+        }
       ],
-      recs: [
-        {t:'Estruturar um almoxarifado responsável pelo controle dos materiais de produção.', d:'Sem controle confiável de estoque, entrada e saída de materiais, o CMV de julho pode não refletir o consumo real.'},
-        {t:'Lançar a energia pelo mês de consumo.', d:'R$15,2k é metade da média do semestre; lançar pela competência evita distorcer o CMV entre os meses.'},
-        {t:'Mapear o impacto dos juros sobre o resultado.', d:'Os juros sozinhos (R$34,6k) levaram o EBITDA positivo para saldo negativo.'},
+      "recs": [
+        {
+          "t": "Mapear a causa do CMV elevado.",
+          "d": "66,59% com receita de R$710k: mapear o custo por pneu produzido e o efeito das rescisões."
+        },
+        {
+          "t": "Reduzir o custo de rescisões e turnover.",
+          "d": "R$36,8k em rescisões no mês entre produção e administrativo."
+        },
+        {
+          "t": "Converter a recuperação de volume em eficiência.",
+          "d": "Março trouxe o volume de volta, mas não a margem."
+        }
       ]
     },
-    '7': {
-      title: 'Análise · ESM/AMJU · Agosto',
-      insights: [
-        {tag:'r', text:'Receita bruta de R$675.906 (−31,4% vs. julho) — Carga caiu 41% e OTR 33%'},
-        {tag:'r', text:'CMV Total de 65,16% e CMV Carga de 81,95% — o custo não acompanhou a queda de receita (CMV Carga −13% e CMV OTR −8%, contra receitas −41% e −33%)'},
-        {tag:'a', text:'Ressalva sobre o CMV: em julho e agosto as unidades tiveram sérias dificuldades no controle dos materiais de consumo da produção — preços de custo incorretos, entrada de nota e conversão incorretas, e necessidade de requisição manual para conferir com o lançado no sistema, que mesmo assim não bate. Na ESM/AMJU o problema foi ainda mais grave'},
-        {tag:'r', text:'Banda média subiu para R$326,23 por pneu (+15% vs. julho), com 380 pneus contra 565; reprocessos Carga de 20 pneus (R$6,2k) e rescisões OTR de R$7,4k'},
-        {tag:'r', text:'Margem de contribuição de 3,57% e EBITDA de −R$186.062 (−27,53%) — os piores do período até aqui'},
-        {tag:'a', text:'Despesas administrativas de R$119.047 — a 2ª maior do período até aqui, com IPVA de 4 veículos (R$12,4k), viagens (R$7,9k), IPTU/TFF (R$2,7k) e consultorias por percentual (R$5,9k)'},
-        {tag:'a', text:'ICMS Antecipação de R$58,6k — mais que o dobro do normal; impostos chegaram a 31,66% da receita'},
-        {tag:'r', text:'Saldo final de −R$268.440 — o pior do período até aqui, com juros (R$34,6k), investimentos (R$37,1k, Claudenir) e retiradas (R$10,7k)'},
+    "3": {
+      "title": "Análise · ESM/AMJU · Abril",
+      "insights": [
+        {
+          "tag": "g",
+          "text": "Saldo final de −R$91.834 — melhora de 37,5% vs. março, a R$811 do melhor saldo até aqui (janeiro)"
+        },
+        {
+          "tag": "g",
+          "text": "CMV Carga de 60,23% — o melhor do período até aqui, com queda do Manchão Carga (−22%)"
+        },
+        {
+          "tag": "g",
+          "text": "Margem de contribuição volta a 16,90%, perto de janeiro (17,68%)"
+        },
+        {
+          "tag": "a",
+          "text": "Fretes de R$12,1k (OTR R$6,3k e Carga R$5,8k), referentes a compras do período"
+        },
+        {
+          "tag": "a",
+          "text": "Despesas administrativas de R$110,3k (+7,4%): licenças ambientais (R$4,2k em taxas diversas) e cascalho/aterro (R$2,5k em serviços de terceiros)"
+        },
+        {
+          "tag": "r",
+          "text": "EBITDA ainda negativo em −R$78.012 (−10,44%) — a estrutura fixa segue acima da margem"
+        }
       ],
-      recs: [
-        {t:'Estruturar um almoxarifado responsável pelo controle dos materiais de produção.', d:'Segundo mês seguido sem conciliação de materiais — e com a distorção mais forte do grupo.'},
-        {t:'Mapear o custo da banda por pneu.', d:'R$326,23 contra R$283,67 em julho. Com ~400–500 pneus/mês, cada R$10 a mais na banda custa R$4–5k.'},
-        {t:'Revisar o calendário dos investimentos.', d:'R$37,1k no pior mês do ano. Avaliar se dá para escalonar.'},
-        {t:'Ajustar a estrutura de custos ao volume de agosto.', d:'Salários, energia e manutenção ficaram no patamar de um mês de receita alta.'},
+      "recs": [
+        {
+          "t": "Transformar em processo as quedas de custo de abril.",
+          "d": "CMV OTR: energia −35% e reprocessos −66%. CMV Carga: manchão −22%."
+        },
+        {
+          "t": "Planejar o volume de compras para diluir fretes.",
+          "d": "R$12,1k em fretes em abril, contra ~R$2,5k em março."
+        },
+        {
+          "t": "Crescer a receita OTR.",
+          "d": "Cada R$50k de receita OTR adicional gera ~R$17k de margem com o CMV OTR de abril."
+        }
       ]
     },
+    "4": {
+      "title": "Análise · ESM/AMJU · Maio",
+      "insights": [
+        {
+          "tag": "g",
+          "text": "Maior receita bruta do período até aqui: R$790.438 (+5,8% vs. abril)"
+        },
+        {
+          "tag": "g",
+          "text": "CMV OTR de 61,51% — 2º melhor do período até aqui, atrás só de janeiro (57,14%)"
+        },
+        {
+          "tag": "a",
+          "text": "CMV Carga sobe para 62,51% (+2,3 pontos) e a margem de contribuição cai 4,6% mesmo com receita maior"
+        },
+        {
+          "tag": "r",
+          "text": "Despesas comerciais de R$113.766, as maiores do período até aqui — veículos (R$11,2k), férias (R$2,0k) e serviços de terceiros (R$3,8k)"
+        },
+        {
+          "tag": "a",
+          "text": "Juros de empréstimos sobem de R$4.500 para R$11.846 (Lucanel e J.A)"
+        },
+        {
+          "tag": "a",
+          "text": "EBITDA de −R$95.965 (−12,14%), o 3º pior do período até aqui, e saldo final de −R$116.259"
+        }
+      ],
+      "recs": [
+        {
+          "t": "Rever as despesas comerciais.",
+          "d": "R$113,8k, com veículos (+158%) e duas linhas novas (férias e serviços de terceiros, R$5,8k)."
+        },
+        {
+          "t": "Mapear a alta do CMV Carga.",
+          "d": "62,51% neutralizou o ganho do OTR: a receita subiu 5,8% e a margem caiu 4,6%."
+        },
+        {
+          "t": "Acompanhar o novo patamar de juros.",
+          "d": "R$11,8k no mês, contra R$4,5k fixos nos 4 meses anteriores."
+        }
+      ]
+    },
+    "5": {
+      "title": "Análise · ESM/AMJU · Junho",
+      "insights": [
+        {
+          "tag": "r",
+          "text": "Pior saldo final do período até aqui: −R$165.953 (13% pior que março)"
+        },
+        {
+          "tag": "r",
+          "text": "Juros de empréstimos de R$39.073: Lucanel R$34,6k (R$27.227 + R$4.323 + R$3.023) e J.A R$4,5k"
+        },
+        {
+          "tag": "r",
+          "text": "Receita bruta de R$660.499 (−16,4% vs. maio) — a 2ª menor do período até aqui"
+        },
+        {
+          "tag": "r",
+          "text": "CMV Carga de 69,71% — o pior do período até aqui para o segmento"
+        },
+        {
+          "tag": "a",
+          "text": "Margem de contribuição de 11,65% — a 2ª pior do período até aqui, acima só de março"
+        },
+        {
+          "tag": "a",
+          "text": "Processo trabalhista de R$11,0k, o maior do período até aqui"
+        },
+        {
+          "tag": "g",
+          "text": "Despesas comerciais caem para R$92,8k (−18,4%), com veículos voltando a R$1,5k"
+        }
+      ],
+      "recs": [
+        {
+          "t": "Avaliar a renegociação dos juros da Lucanel.",
+          "d": "R$39,1k em juros no mês — 24% do déficit. Levar à diretoria financeira prazo e alternativas."
+        },
+        {
+          "t": "Mapear a piora do CMV Carga.",
+          "d": "69,71%, o pior do segmento até aqui: separar custo pontual (matéria-prima, mix) de tendência."
+        },
+        {
+          "t": "Comparar junho com fevereiro.",
+          "d": "As duas maiores quedas de receita do período: identificar se há padrão sazonal."
+        }
+      ]
+    },
+    "6": {
+      "title": "Análise · ESM/AMJU · Julho",
+      "insights": [
+        {
+          "tag": "g",
+          "text": "Maior receita bruta do período até aqui: R$984.727 (+49,1% vs. junho)"
+        },
+        {
+          "tag": "g",
+          "text": "EBITDA de +R$36.635 (3,72%) — o único positivo do período até aqui"
+        },
+        {
+          "tag": "a",
+          "text": "CMV Total de 50,67% — o melhor do período até aqui (OTR 47,91%, Carga 56,15%), já com diárias de produção (R$4,2k) e manutenção de máquinas (R$11,3k)"
+        },
+        {
+          "tag": "a",
+          "text": "Ressalva sobre o CMV: em julho e agosto as unidades tiveram sérias dificuldades no controle dos materiais de consumo da produção — preços de custo incorretos, entrada de nota e conversão incorretas, e necessidade de requisição manual para conferir com o lançado no sistema, que mesmo assim não bate. Na ESM/AMJU o problema foi ainda mais grave"
+        },
+        {
+          "tag": "a",
+          "text": "Energia de R$15,2k (OTR + Carga), metade da média do 1º semestre (~R$31,7k)"
+        },
+        {
+          "tag": "r",
+          "text": "Saldo final de −R$26.788: juros (R$34,6k), investimentos (R$20,6k, Claudenir) e retiradas (R$8,2k) consumiram o resultado"
+        },
+        {
+          "tag": "r",
+          "text": "Despesas administrativas de R$121.294 — as maiores do período até aqui, com viagens (R$6,1k), taxa dos bombeiros (R$3,4k) e consultorias por percentual (R$8,5k)"
+        }
+      ],
+      "recs": [
+        {
+          "t": "Estruturar um almoxarifado responsável pelo controle dos materiais de produção.",
+          "d": "Sem controle confiável de estoque, entrada e saída de materiais, o CMV de julho pode não refletir o consumo real."
+        },
+        {
+          "t": "Lançar a energia pelo mês de consumo.",
+          "d": "R$15,2k é metade da média do semestre; lançar pela competência evita distorcer o CMV entre os meses."
+        },
+        {
+          "t": "Mapear o impacto dos juros sobre o resultado.",
+          "d": "Os juros sozinhos (R$34,6k) levaram o EBITDA positivo para saldo negativo."
+        }
+      ]
+    },
+    "7": {
+      "title": "Análise · ESM/AMJU · Agosto",
+      "insights": [
+        {
+          "tag": "r",
+          "text": "Receita bruta de R$675.906 (−31,4% vs. julho) — Carga caiu 41% e OTR 33%"
+        },
+        {
+          "tag": "r",
+          "text": "CMV Total de 65,49% e CMV Carga de 82,32% — o custo não acompanhou a queda de receita (CMV Carga −14% e CMV OTR −8%, contra receitas −41% e −33%)"
+        },
+        {
+          "tag": "a",
+          "text": "Ressalva sobre o CMV: em julho e agosto as unidades tiveram sérias dificuldades no controle dos materiais de consumo da produção — preços de custo incorretos, entrada de nota e conversão incorretas, e necessidade de requisição manual para conferir com o lançado no sistema, que mesmo assim não bate. Na ESM/AMJU o problema foi ainda mais grave"
+        },
+        {
+          "tag": "r",
+          "text": "Banda média subiu para R$326,23 por pneu (+15% vs. julho), com 380 pneus contra 565; reprocessos Carga de 20 pneus (R$6,2k) e rescisões OTR de R$7,4k"
+        },
+        {
+          "tag": "r",
+          "text": "Margem de contribuição de 3,24% e EBITDA de −R$188.312 (−27,86%) — os piores do período até aqui"
+        },
+        {
+          "tag": "a",
+          "text": "Despesas administrativas de R$119.047 — a 2ª maior do período até aqui, com IPVA de 4 veículos (R$12,4k), viagens (R$7,9k), IPTU/TFF (R$2,7k) e consultorias por percentual (R$5,9k)"
+        },
+        {
+          "tag": "a",
+          "text": "ICMS Antecipação de R$58,6k — mais que o dobro do normal; impostos chegaram a 31,66% da receita"
+        },
+        {
+          "tag": "r",
+          "text": "Saldo final de −R$270.690 — o pior do período até aqui, com juros (R$34,6k), investimentos (R$37,1k, Claudenir) e retiradas (R$10,7k)"
+        }
+      ],
+      "recs": [
+        {
+          "t": "Estruturar um almoxarifado responsável pelo controle dos materiais de produção.",
+          "d": "Segundo mês seguido sem conciliação de materiais — e com a distorção mais forte do grupo."
+        },
+        {
+          "t": "Mapear o custo da banda por pneu.",
+          "d": "R$326,23 contra R$283,67 em julho. Com ~400–500 pneus/mês, cada R$10 a mais na banda custa R$4–5k."
+        },
+        {
+          "t": "Revisar o calendário dos investimentos.",
+          "d": "R$37,1k no pior mês do ano. Avaliar se dá para escalonar."
+        },
+        {
+          "t": "Ajustar a estrutura de custos ao volume de agosto.",
+          "d": "Salários, energia e manutenção ficaram no patamar de um mês de receita alta."
+        }
+      ]
+    },
+    "-1": {
+      "title": "Análise · ESM/AMJU · Visão Geral Jan–Ago",
+      "insights": [
+        {
+          "tag": "r",
+          "text": "Saldo final negativo nos 8 meses — déficit acumulado de ~R$1,04 milhão no período até aqui, o maior do grupo"
+        },
+        {
+          "tag": "a",
+          "text": "Julho e agosto foram os extremos do período até aqui: julho teve o único EBITDA positivo (+R$36,6k) e o melhor saldo (−R$26,8k); agosto teve o pior EBITDA (−R$188,3k) e o pior saldo (−R$270,7k)"
+        },
+        {
+          "tag": "a",
+          "text": "CMV Total de 50,67% em julho (o melhor até aqui) e 65,49% em agosto (o 2º pior)"
+        },
+        {
+          "tag": "a",
+          "text": "Ressalva sobre o CMV: em julho e agosto as unidades tiveram sérias dificuldades no controle dos materiais de consumo da produção — preços de custo incorretos, entrada de nota e conversão incorretas, e necessidade de requisição manual para conferir com o lançado no sistema, que mesmo assim não bate. Na ESM/AMJU o problema foi ainda mais grave"
+        },
+        {
+          "tag": "a",
+          "text": "Somando julho e agosto, o EBITDA médio fica em −R$75,8k/mês, melhor que a média do 1º semestre (−R$100,6k) — com o controle de materiais comprometido, parte do custo pode ter sido lançada no mês errado"
+        },
+        {
+          "tag": "r",
+          "text": "Juros de Empréstimos saíram de R$4,5k/mês (jan–abr) para R$34,6k–39,1k desde junho (Lucanel) — R$108,2k em 3 meses"
+        },
+        {
+          "tag": "r",
+          "text": "Despesas Administrativas de julho (R$121,3k) e agosto (R$119,0k) são as duas maiores do período até aqui"
+        },
+        {
+          "tag": "a",
+          "text": "Processo Trabalhista aparece em todos os meses e soma R$55,2k no período até aqui"
+        }
+      ],
+      "recs": [
+        {
+          "t": "Estruturar um almoxarifado responsável pelo controle dos materiais de produção.",
+          "d": "Na ESM/AMJU a falta de controle é a mais grave do grupo. Sem isso, não dá para saber qual é a margem real da unidade."
+        },
+        {
+          "t": "Mapear o impacto dos juros da Lucanel no caixa.",
+          "d": "Os juros já custam ~R$35k/mês — perto de um terço da despesa administrativa. Avaliar prazo e alternativas de renegociação."
+        },
+        {
+          "t": "Rever o patamar das Despesas Administrativas.",
+          "d": "Acima de R$119k/mês nos dois últimos meses, com viagens, IPVA e consultorias por percentual em alta."
+        },
+        {
+          "t": "Acompanhar o encerramento do Processo Trabalhista.",
+          "d": "Custo recorrente que já soma R$55,2k no ano."
+        }
+      ]
+    }
   }
 };
 
