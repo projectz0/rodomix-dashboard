@@ -407,6 +407,42 @@ body.resumida-full .bottom-nav,body.resumida-full .global-topbar{visibility:hidd
   #dreTable th,#dreTable td{padding:4px 6px!important;}
   @page{size:landscape;margin:10mm;}
 }
+
+/* ═══ ABA FATURAMENTO SEMANAL ═══ */
+body.aba-fat #seletoresGlobais .empresa-section,body.aba-fat #seletoresGlobais .filter-section,body.aba-fat #badgeStatus{display:none!important;}
+#tab-faturamento>.wrap{padding-top:0!important;}
+.fat-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:22px;}
+.fat-tab{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;}
+.fat-tab th{font-size:10.5px;font-weight:700;color:#444;text-align:right;padding:8px 9px;border-bottom:1.5px solid var(--border2);vertical-align:bottom;line-height:1.3;}
+.fat-tab td{text-align:right;padding:9px;border-bottom:1px solid var(--border);white-space:nowrap;color:var(--text2);}
+.fat-tab th:first-child,.fat-tab td:first-child{text-align:left;font-weight:600;}
+.fat-tab tbody tr:hover{background:#faf9f7;}
+.fat-tab tr.tot td{font-weight:700;color:var(--text);border-top:1.5px solid var(--border2);border-bottom:none;background:#f7f6f3;}
+.fat-tab .up{color:var(--green2);font-weight:600;}.fat-tab .dn{color:#b83010;font-weight:600;}
+.fat-tab .sep{border-left:1px solid var(--border2);}
+.fat-scroll{overflow-x:auto;}
+#tab-faturamento .card{margin-bottom:14px;}
+#tab-faturamento .two .card{margin-bottom:0;}
+#tab-faturamento .note{font-style:normal;color:#6a6865;line-height:1.5;}
+#tab-faturamento .tag{min-width:74px;text-align:center;}
+#tab-faturamento .insight-item{font-weight:500;}
+@media(max-width:768px){
+  .abas-topo{display:flex;}
+  .aba-btn{flex:1;padding:11px 6px;font-size:13px;}
+  .fat-tab{font-size:11.5px;}
+  .fat-tab td:first-child,.fat-tab th:first-child{position:sticky;left:0;background:#fff;}
+  .fat-tab tr.tot td:first-child{background:#f7f6f3;}
+}
+@media print{
+  .fat-topo{display:none!important;}
+  #tab-faturamento{zoom:.78;}
+  #tab-faturamento .card,#tab-faturamento .kpi{break-inside:avoid;}
+  #tab-faturamento .kpi-grid{grid-template-columns:repeat(5,1fr)!important;}
+  #tab-faturamento .two{grid-template-columns:1fr 1fr!important;}
+  #tab-faturamento .fat-print-titulo{display:block!important;}
+  .fat-tab{font-size:10.5px;}.fat-tab td,.fat-tab th{padding:3px 6px;}#tab-faturamento .card{padding:14px 18px;margin-bottom:10px;}#tab-faturamento .footer{display:none!important;}
+}
+.fat-print-titulo{display:none;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:12px;}
 </style>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0f9e72">
@@ -414,7 +450,7 @@ body.resumida-full .bottom-nav,body.resumida-full .global-topbar{visibility:hidd
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rodomix DRE">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <meta name="app-build" content="20261218111653">
+  <meta name="app-build" content="20261221111910">
 
 </head>
 <body>
@@ -477,6 +513,7 @@ body.resumida-full .bottom-nav,body.resumida-full .global-topbar{visibility:hidd
   <div class="abas-topo">
     <button class="aba-btn active" data-tab="visao-geral" onclick="switchTab('visao-geral')">Painel</button>
     <button class="aba-btn" data-tab="dre" onclick="switchTab('dre')">DRE</button>
+    <button class="aba-btn" data-tab="faturamento" onclick="switchTab('faturamento')">Faturamento</button>
   </div>
   <!-- EMPRESA FILTER -->
   <div class="empresa-section" style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;">
@@ -706,6 +743,44 @@ body.resumida-full .bottom-nav,body.resumida-full .global-topbar{visibility:hidd
   </div>
 
 
+    </div>
+  </div>
+
+  <!-- TAB: FATURAMENTO SEMANAL -->
+  <div class="tab-panel" id="tab-faturamento">
+    <div class="wrap">
+      <div class="fat-topo">
+        <div>
+          <div class="filter-label">Acumulado do mês até</div>
+          <div class="filter-bar" id="fatSemanas"></div>
+        </div>
+        <button class="btn-print-dre" onclick="window.print()">&#128424; Imprimir / Salvar PDF</button>
+      </div>
+      <div class="fat-print-titulo" id="fatPrintTitulo"></div>
+      <div class="kpi-grid" id="fatKpis"></div>
+      <div class="card">
+        <div class="card-title">Leitura da semana</div>
+        <div id="fatLeitura"></div>
+      </div>
+      <div class="two">
+        <div class="card"><div class="card-title" id="fatTitMes"></div><div class="cw" style="height:340px;"><canvas id="fatMesChart"></canvas></div></div>
+        <div class="card"><div class="card-title" id="fatTitAno"></div><div class="cw" style="height:340px;"><canvas id="fatAnoChart"></canvas></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Empresas, da maior queda para a maior alta sobre o mês anterior (R$)</div>
+        <div class="fat-scroll"><table class="fat-tab" id="fatEmpresas"></table></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Blocos de empresas (R$)</div>
+        <div class="fat-scroll"><table class="fat-tab" id="fatBlocos"></table></div>
+        <p class="note">Rodomix + J.A + Candeias inclui o Truck Candeias. A M.M fica em linha própria, fora do bloco AMJU + ESM.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Pneus produzidos (unidades)</div>
+        <div class="fat-scroll"><table class="fat-tab" id="fatProducao"></table></div>
+      </div>
+      <p class="note" id="fatNota"></p>
+      <div class="footer"><p>Grupo Rodomix · Faturamento semanal</p><p id="fatRodape"></p></div>
     </div>
   </div>
 
@@ -14220,11 +14295,13 @@ function switchTab(tab) {
   document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === tab));
   document.querySelectorAll('.bottom-nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === tab));
   document.querySelectorAll('.aba-btn').forEach(n => n.classList.toggle('active', n.dataset.tab === tab));
+  document.body.classList.toggle('aba-fat', tab === 'faturamento');
   if (tab === 'dre') { dreEmpresa = empresa; dreSel = sel; buildDreMesBar(); empresa = dreEmpresa; renderDRE(dreSel); }
   ajustarBarraModo();
   if (tab === 'visao-geral') { renderAll(); }
   if (tab === 'apresentacao') { buildApresEmpresaList(); buildApresMesBar(); }
   updateTopbar(tab);
+  if (tab === 'faturamento') renderFaturamento();
   window.scrollTo(0, 0);
   if (window.innerWidth <= 768) {
     document.getElementById('sidebar').classList.remove('open');
@@ -14521,6 +14598,114 @@ function buildDreMesBar() {
     });
     bar.appendChild(btn);
   });
+}
+
+// ═══ FATURAMENTO SEMANAL ═══
+// Fotos semanais, geradas por Slides/_gerador/atualizar_faturamento.py (não editar à mão)
+// emp: a = atual, m = mesmo dia do mês anterior, y = mesmo dia do ano anterior | du = dias úteis de cada período | rest = dias úteis restantes
+const FAT_SEMANAL = /*FAT_INICIO*/
+[{"corte": "2026-12-20", "mes": "2026-11-20", "ano": "2025-12-20", "du": [14, 13, 15], "rest": 7, "emp": [{"n": "Rodomix", "a": 550164.3, "m": 502074.74, "y": 755838.64}, {"n": "J.A", "a": 260738.5, "m": 314756.0, "y": 422290.2}, {"n": "Candeias", "a": 412008.82, "m": 434405.98, "y": 534746.9}, {"n": "Truck Candeias", "a": 25460.0, "m": 13695.0, "y": 14715.0}, {"n": "AJA", "a": 288795.0, "m": 300054.0, "y": 350074.0}, {"n": "AMC (Truck)", "a": 39265.8, "m": 20887.5, "y": 0.0}, {"n": "AMC", "a": 34956.05, "m": 69152.6, "y": 104956.12}, {"n": "Rodoeste", "a": 197480.98, "m": 329249.0, "y": 65400.0}, {"n": "AMJU", "a": 0.0, "m": 11109.94, "y": 372623.0}, {"n": "ESM", "a": 375075.73, "m": 361939.0, "y": 355496.1}, {"n": "M.M", "a": 171497.65, "m": 243052.0, "y": 0.0}], "prod": {"cols": ["Rodomix", "J.A", "Candeias", "AJA", "AMC", "Rodoeste", "AMJU", "ESM"], "lin": [{"s": "Borracha MDB - KQ", "v": [0, 0, 0, 0, 0, 0, 0, 0]}, {"s": "Reforma carga", "v": [335.0, 0, 470.0, 406.0, 1.0, 134.0, 0, 164.0]}, {"s": "Reforma OTR / agrícola", "v": [169.0, 0, 0, 0, 0, 12.0, 0, 191.0]}, {"s": "Reforma agrícola", "v": [0, 0, 0, 0, 0, 0, 0, 0]}, {"s": "Conserto carga", "v": [30.0, 0, 87.0, 57.0, 0, 18.0, 0, 9.0]}, {"s": "Conserto OTR", "v": [47.0, 0, 0, 0, 0, 8.0, 0, 31.0]}, {"s": "Duplagem", "v": [12.0, 0, 0, 0, 0, 10.0, 0, 18.0]}]}}]
+/*FAT_FIM*/;
+const FAT_BLOCOS = [
+  ['Rodomix + J.A + Candeias', ['Rodomix','J.A','Candeias','Truck Candeias']],
+  ['AJA', ['AJA']],
+  ['AMC (Truck)', ['AMC (Truck)']],
+  ['AMC + Rodoeste', ['AMC','Rodoeste']],
+  ['AMJU + ESM', ['AMJU','ESM']],
+  ['M.M', ['M.M']]
+];
+var fatIdx = FAT_SEMANAL.length - 1;
+const fatNum = v => { const r = Math.round(Math.abs(v)); return (v < 0 && r ? '\u2212' : '') + r.toLocaleString('pt-BR'); };
+const fatSin = v => (Math.round(v) > 0 ? '+' : '') + fatNum(v);
+const fatMil = v => (v < 0 ? '\u2212' : '+') + 'R$ ' + Math.abs(Math.round(v/1000)).toLocaleString('pt-BR') + ' mil';
+const fatPct = p => (p > 0 ? '+' : p < 0 ? '\u2212' : '') + Math.abs(p*100).toFixed(1).replace('.', ',') + '%';
+const fatData = (s, curto) => { const p = s.split('-'); return p[2] + '/' + p[1] + '/' + (curto ? p[0].slice(2) : p[0]); };
+const fatMesAno = s => { const p = s.split('-'); return ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][p[1]-1] + '/' + p[0].slice(2); };
+const fatLista = l => l.length < 2 ? l.join('') : l.slice(0,-1).join(', ') + ' e ' + l[l.length-1];
+
+function fatCalc(f, nome, itens) {
+  const s = k => itens.reduce((t,e) => t + e[k], 0);
+  const a = s('a'), m = s('m'), y = s('y'), r = (b,i) => b ? (a/f.du[0]) / (b/f.du[i]) - 1 : null;
+  return { n:nome, a, m, y, dm:a-m, dy:a-y, rm:r(m,1), ry:r(y,2), med:a/f.du[0], proj:a/f.du[0]*(f.du[0]+f.rest) };
+}
+function fatTabela(id, f, linhas, total, rotulo) {
+  const cor = v => Math.round(v) < 0 ? 'dn' : Math.round(v) > 0 ? 'up' : '';
+  const rit = (p, x) => p === null ? '<td>' + (x ? 'novo' : '–') + '</td>' : '<td class="' + (p < 0 ? 'dn' : p > 0 ? 'up' : '') + '">' + fatPct(p) + '</td>';
+  const tr = (l, c) => '<tr class="' + c + '"><td>' + l.n + '</td><td>' + fatNum(l.a) + '</td><td>' + (l.a/total.a*100).toFixed(1).replace('.', ',') + '%</td>' +
+    '<td class="sep">' + fatNum(l.m) + '</td><td class="' + cor(l.dm) + '">' + fatSin(l.dm) + '</td>' + rit(l.rm, l.a) +
+    '<td class="sep">' + fatNum(l.y) + '</td><td class="' + cor(l.dy) + '">' + fatSin(l.dy) + '</td>' + rit(l.ry, l.a) +
+    '<td class="sep">' + fatNum(l.proj) + '</td></tr>';
+  document.getElementById(id).innerHTML = '<thead><tr><th>' + rotulo + '</th><th>Até ' + fatData(f.corte,1) + '</th><th>Part.</th><th class="sep">Até ' + fatData(f.mes,1) +
+    '</th><th>Diferença</th><th>Ritmo por<br>dia útil</th><th class="sep">Até ' + fatData(f.ano,1) + '</th><th>Diferença</th><th>Ritmo por<br>dia útil</th><th class="sep">Projeção<br>do mês</th></tr></thead><tbody>' +
+    linhas.map(l => tr(l,'')).join('') + tr(total,'tot') + '</tbody>';
+}
+function fatGrafico(chave, canvasId, linhas, campo, base) {
+  destroyChart(chave);
+  const vals = linhas.map(l => l[campo]);
+  const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), folga = (hi - lo) * 0.2;
+  charts[chave] = new Chart(document.getElementById(canvasId), {
+    type:'bar', plugins:[ChartDataLabels],
+    data:{labels:linhas.map(l => l.n), datasets:[{data:vals, backgroundColor:vals.map(v => v < 0 ? '#d94020' : '#0f9e72'), borderRadius:4, maxBarThickness:18}]},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index', axis:'y', intersect:false},
+      plugins:{legend:{display:false},
+        datalabels:{anchor:c => vals[c.dataIndex] < 0 ? 'start' : 'end', align:c => vals[c.dataIndex] < 0 ? 'left' : 'right', color:'#1e1c1a', font:{size:11,weight:'600'}, formatter:v => (v < 0 ? '\u2212' : '+') + Math.abs(Math.round(v/1000))},
+        tooltip:{callbacks:{label:c => { const l = linhas[c.dataIndex]; return [' Diferença: ' + fmtFull(l[campo]), ' Atual: ' + fmtFull(l.a), ' Comparado: ' + fmtFull(l[base])]; }}}},
+      scales:{x:{display:false, min:lo < 0 ? lo - folga : 0, max:hi > 0 ? hi + folga : folga}, y:{ticks:{color:'#1e1c1a',font:{size:11},autoSkip:false}, grid:{display:false}, border:{display:false}}}}
+  });
+}
+function renderFaturamento() {
+  const f = FAT_SEMANAL[fatIdx];
+  if (!f) return;
+  const bar = document.getElementById('fatSemanas');
+  bar.innerHTML = '';
+  FAT_SEMANAL.forEach((x,i) => {
+    const b = document.createElement('button');
+    b.className = 'mbtn' + (i === fatIdx ? ' active' : '');
+    b.textContent = fatData(x.corte);
+    b.addEventListener('click', () => { fatIdx = i; renderFaturamento(); });
+    bar.appendChild(b);
+  });
+  const emp = f.emp.map(e => fatCalc(f, e.n, [e])).sort((a,b) => a.dm - b.dm);
+  const tot = fatCalc(f, 'Total', f.emp);
+  const blo = FAT_BLOCOS.map(b => fatCalc(f, b[0], f.emp.filter(e => b[1].includes(e.n))));
+  const mm = fatMesAno(f.mes), aa = fatMesAno(f.ano);
+
+  const kpi = (k, l, v, c, d) => '<div class="kpi ' + k + '"><div class="kpi-label">' + l + '</div><div class="kpi-value ' + c + '">' + v + '</div><div class="kpi-delta">' + d + '</div></div>';
+  const cp = p => p < 0 ? 'neg' : 'pos', sp = p => '<span class="' + (p < 0 ? 'dn' : 'up') + '">' + fatPct(p) + '</span>';
+  document.getElementById('fatKpis').innerHTML =
+    kpi('k0', 'Faturamento acumulado', fmtFull(tot.a), '', sp(tot.a/tot.m-1) + ' sobre ' + mm + '<br>' + sp(tot.a/tot.y-1) + ' sobre ' + aa) +
+    kpi('k1', 'Média por dia útil', fmtFull(tot.med), '', f.du[0] + ' dias úteis<br>' + mm + ': ' + fmtFull(tot.m/f.du[1])) +
+    kpi('k2', 'Ritmo × mês anterior', fatPct(tot.rm), cp(tot.rm), 'por dia útil, sobre ' + mm) +
+    kpi('k3', 'Ritmo × ano anterior', fatPct(tot.ry), cp(tot.ry), 'por dia útil, sobre ' + aa) +
+    kpi('k4', 'Projeção do mês', fmtFull(tot.proj), '', 'com mais ' + f.rest + ' dias úteis<br>na média atual');
+
+  const it = (c, t, x) => '<div class="insight-item"><span class="tag tag-' + c + '">' + t + '</span><span>' + x + '</span></div>';
+  const mov = p => Math.abs(p*100).toFixed(1).replace('.', ',') + '% ' + (p < 0 ? 'abaixo' : 'acima');
+  const nm = l => l.n + ' (' + fatMil(l.dm) + ')';
+  const q = emp.filter(l => l.dm < 0).slice(0,3), g = emp.filter(l => l.dm > 0).reverse().slice(0,3);
+  const by = blo.filter(l => l.dy < 0).sort((a,b) => a.dy - b.dy).slice(0,2);
+  document.getElementById('fatLeitura').innerHTML =
+    it(tot.rm < 0 ? 'r' : 'g', 'Ritmo', 'O grupo fatura ' + fmtFull(tot.med) + ' por dia útil, ' + mov(tot.rm) + ' de ' + mm + ' e ' + mov(tot.ry) + ' de ' + aa + '. São ' + f.du[0] + ' dias úteis agora, contra ' + f.du[1] + ' e ' + f.du[2] + ' nos períodos comparados.') +
+    (q.length ? it('r', 'Quedas', 'Maiores quedas sobre ' + mm + ': ' + fatLista(q.map(nm)) + '.' + (tot.dm < 0 ? ' A diferença total do grupo é de ' + fatMil(tot.dm) + '.' : '')) : '') +
+    (g.length ? it('g', 'Altas', 'Maiores altas sobre ' + mm + ': ' + fatLista(g.map(nm)) + '.') : '') +
+    (by.length ? it('a', 'Ano', 'Sobre ' + aa + ', os blocos que mais perderam foram ' + fatLista(by.map(l => l.n + ' (' + fatMil(l.dy) + ')')) + '.') : '') +
+    it('a', 'Projeção', 'Mantida a média atual por mais ' + f.rest + ' dias úteis, o mês fecha em ' + fmtFull(tot.proj) + '.');
+
+  document.getElementById('fatTitMes').textContent = 'Diferença sobre ' + mm + ' (R$ mil)';
+  document.getElementById('fatTitAno').textContent = 'Diferença sobre ' + aa + ' (R$ mil)';
+  fatGrafico('fatMes', 'fatMesChart', emp, 'dm', 'm');
+  fatGrafico('fatAno', 'fatAnoChart', emp, 'dy', 'y');
+  fatTabela('fatEmpresas', f, emp, tot, 'Empresa');
+  fatTabela('fatBlocos', f, blo, tot, 'Bloco');
+
+  const lin = f.prod.lin.filter(l => l.v.some(x => x)), ci = f.prod.cols.map((_,i) => i).filter(i => lin.some(l => l.v[i]));
+  document.getElementById('fatProducao').innerHTML = '<thead><tr><th>Setor</th>' + ci.map(i => '<th>' + f.prod.cols[i] + '</th>').join('') + '<th class="sep">Total</th><th>Por dia útil</th></tr></thead><tbody>' +
+    lin.map(l => { const t = l.v.reduce((a,b) => a+b, 0); return '<tr><td>' + l.s + '</td>' + ci.map(i => '<td>' + (l.v[i] ? fatNum(l.v[i]) : '–') + '</td>').join('') + '<td class="sep"><strong>' + fatNum(t) + '</strong></td><td>' + (t/f.du[0]).toFixed(1).replace('.', ',') + '</td></tr>'; }).join('') + '</tbody>';
+  document.getElementById('fatNota').textContent = 'Ritmo compara a média por dia útil dos dois períodos, para que meses com mais ou menos dias não distorçam a leitura. Dias úteis: segunda a sexta, menos feriados nacionais. "novo" = sem faturamento no período comparado.';
+  document.getElementById('fatRodape').textContent = 'Dados até ' + fatData(f.corte);
+  document.getElementById('fatPrintTitulo').textContent = 'Grupo Rodomix · Faturamento acumulado até ' + fatData(f.corte);
+  document.getElementById('headerSub').textContent = 'Faturamento semanal · até ' + fatData(f.corte);
 }
 
 updateHeader();
