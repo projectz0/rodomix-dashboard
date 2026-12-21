@@ -436,7 +436,7 @@ body.aba-fat #seletoresGlobais .empresa-section,body.aba-fat #seletoresGlobais .
 }
 @media print{
   .fat-topo{display:none!important;}
-  #tab-faturamento{zoom:.78;}
+  #tab-faturamento{zoom:.74;}
   #tab-faturamento .card,#tab-faturamento .kpi{break-inside:avoid;}
   #tab-faturamento .kpi-grid{grid-template-columns:repeat(5,1fr)!important;}
   #tab-faturamento .two{grid-template-columns:1fr 1fr!important;}
@@ -451,7 +451,7 @@ body.aba-fat #seletoresGlobais .empresa-section,body.aba-fat #seletoresGlobais .
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rodomix DRE">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <meta name="app-build" content="20261221112132">
+  <meta name="app-build" content="20261221113350">
 
 </head>
 <body>
@@ -774,11 +774,15 @@ body.aba-fat #seletoresGlobais .empresa-section,body.aba-fat #seletoresGlobais .
       <div class="card">
         <div class="card-title">Blocos de empresas (R$)</div>
         <div class="fat-scroll"><table class="fat-tab" id="fatBlocos"></table></div>
-        <p class="note">Rodomix + J.A + Candeias inclui o Truck Candeias. A M.M fica em linha própria, fora do bloco AMJU + ESM.</p>
+        <p class="note">Truck Center reúne Truck Candeias e AMC (Truck). A M.M fica em linha própria, fora do bloco AMJU + ESM.</p>
       </div>
       <div class="card">
         <div class="card-title">Pneus produzidos (unidades)</div>
         <div class="fat-scroll"><table class="fat-tab" id="fatProducao"></table></div>
+      </div>
+      <div class="card" id="fatBorrachaCard">
+        <div class="card-title">Borracha produzida (kg)</div>
+        <div class="fat-scroll"><table class="fat-tab" id="fatBorracha"></table></div>
       </div>
       <p class="note" id="fatNota"></p>
       <div class="footer"><p>Grupo Rodomix · Faturamento semanal</p><p id="fatRodape"></p></div>
@@ -14605,12 +14609,12 @@ function buildDreMesBar() {
 // Fotos semanais, geradas por Slides/_gerador/atualizar_faturamento.py (não editar à mão)
 // emp: a = atual, m = mesmo dia do mês anterior, y = mesmo dia do ano anterior | du = dias úteis de cada período | rest = dias úteis restantes
 const FAT_SEMANAL = /*FAT_INICIO*/
-[{"corte": "2026-12-20", "mes": "2026-11-20", "ano": "2025-12-20", "du": [14, 13, 15], "rest": 7, "emp": [{"n": "Rodomix", "a": 550164.3, "m": 502074.74, "y": 755838.64}, {"n": "J.A", "a": 260738.5, "m": 314756.0, "y": 422290.2}, {"n": "Candeias", "a": 412008.82, "m": 434405.98, "y": 534746.9}, {"n": "Truck Candeias", "a": 25460.0, "m": 13695.0, "y": 14715.0}, {"n": "AJA", "a": 288795.0, "m": 300054.0, "y": 350074.0}, {"n": "AMC (Truck)", "a": 39265.8, "m": 20887.5, "y": 0.0}, {"n": "AMC", "a": 34956.05, "m": 69152.6, "y": 104956.12}, {"n": "Rodoeste", "a": 197480.98, "m": 329249.0, "y": 65400.0}, {"n": "AMJU", "a": 0.0, "m": 11109.94, "y": 372623.0}, {"n": "ESM", "a": 375075.73, "m": 361939.0, "y": 355496.1}, {"n": "M.M", "a": 171497.65, "m": 243052.0, "y": 0.0}], "prod": {"cols": ["Rodomix", "J.A", "Candeias", "AJA", "AMC", "Rodoeste", "AMJU", "ESM"], "lin": [{"s": "Borracha MDB - KQ", "v": [0, 0, 0, 0, 0, 0, 0, 0]}, {"s": "Reforma carga", "v": [335.0, 0, 470.0, 406.0, 1.0, 134.0, 0, 164.0]}, {"s": "Reforma OTR / agrícola", "v": [169.0, 0, 0, 0, 0, 12.0, 0, 191.0]}, {"s": "Reforma agrícola", "v": [0, 0, 0, 0, 0, 0, 0, 0]}, {"s": "Conserto carga", "v": [30.0, 0, 87.0, 57.0, 0, 18.0, 0, 9.0]}, {"s": "Conserto OTR", "v": [47.0, 0, 0, 0, 0, 8.0, 0, 31.0]}, {"s": "Duplagem", "v": [12.0, 0, 0, 0, 0, 10.0, 0, 18.0]}]}}]
+[{"corte": "2026-12-20", "mes": "2026-11-20", "ano": "2025-12-20", "du": [14, 13, 15], "rest": 7, "emp": [{"n": "Rodomix", "a": 550164.3, "m": 502074.74, "y": 755838.64}, {"n": "J.A", "a": 260738.5, "m": 314756.0, "y": 422290.2}, {"n": "Candeias", "a": 412008.82, "m": 434405.98, "y": 534746.9}, {"n": "Truck Candeias", "a": 25460.0, "m": 13695.0, "y": 14715.0}, {"n": "AJA", "a": 288795.0, "m": 300054.0, "y": 350074.0}, {"n": "AMC (Truck)", "a": 39265.8, "m": 20887.5, "y": 0.0}, {"n": "AMC", "a": 34956.05, "m": 69152.6, "y": 104956.12}, {"n": "Rodoeste", "a": 197480.98, "m": 329249.0, "y": 65400.0}, {"n": "AMJU", "a": 0.0, "m": 11109.94, "y": 372623.0}, {"n": "ESM", "a": 375075.73, "m": 361939.0, "y": 355496.1}, {"n": "M.M", "a": 171497.65, "m": 243052.0, "y": 0.0}], "prod": {"cols": ["Rodomix", "J.A", "Candeias", "AJA", "AMC", "Rodoeste", "AMJU", "ESM"], "lin": [{"s": "Borracha MDB", "v": [0, 26756.0, 0, 0, 0, 0, 0, 0]}, {"s": "Reforma carga", "v": [335.0, 0, 470.0, 406.0, 1.0, 134.0, 0, 164.0]}, {"s": "Reforma OTR / agrícola", "v": [169.0, 0, 0, 0, 0, 12.0, 0, 191.0]}, {"s": "Reforma agrícola", "v": [0, 0, 0, 0, 0, 0, 0, 0]}, {"s": "Conserto carga", "v": [30.0, 0, 87.0, 57.0, 0, 18.0, 0, 9.0]}, {"s": "Conserto OTR", "v": [47.0, 0, 0, 0, 0, 8.0, 0, 31.0]}, {"s": "Duplagem", "v": [12.0, 0, 0, 0, 0, 10.0, 0, 18.0]}]}}]
 /*FAT_FIM*/;
 const FAT_BLOCOS = [
-  ['Rodomix + J.A + Candeias', ['Rodomix','J.A','Candeias','Truck Candeias']],
+  ['Rodomix + J.A + Candeias', ['Rodomix','J.A','Candeias']],
   ['AJA', ['AJA']],
-  ['AMC (Truck)', ['AMC (Truck)']],
+  ['Truck Center', ['Truck Candeias','AMC (Truck)']],
   ['AMC + Rodoeste', ['AMC','Rodoeste']],
   ['AMJU + ESM', ['AMJU','ESM']],
   ['M.M', ['M.M']]
@@ -14700,9 +14704,17 @@ function renderFaturamento() {
   fatTabela('fatEmpresas', f, emp, tot, 'Empresa');
   fatTabela('fatBlocos', f, blo, tot, 'Bloco');
 
-  const lin = f.prod.lin.filter(l => l.v.some(x => x)), ci = f.prod.cols.map((_,i) => i).filter(i => lin.some(l => l.v[i]));
-  document.getElementById('fatProducao').innerHTML = '<thead><tr><th>Setor</th>' + ci.map(i => '<th>' + f.prod.cols[i] + '</th>').join('') + '<th class="sep">Total</th><th>Por dia útil</th></tr></thead><tbody>' +
-    lin.map(l => { const t = l.v.reduce((a,b) => a+b, 0); return '<tr><td>' + l.s + '</td>' + ci.map(i => '<td>' + (l.v[i] ? fatNum(l.v[i]) : '–') + '</td>').join('') + '<td class="sep"><strong>' + fatNum(t) + '</strong></td><td>' + (t/f.du[0]).toFixed(1).replace('.', ',') + '</td></tr>'; }).join('') + '</tbody>';
+  // Borracha é peso (kg); os demais setores são unidades: tabelas separadas
+  const ehKg = l => /^borracha/i.test(l.s);
+  const prod = (id, rotulo, dec, lin) => {
+    const ci = f.prod.cols.map((_,i) => i).filter(i => lin.some(l => l.v[i]));
+    document.getElementById(id).innerHTML = '<thead><tr><th>' + rotulo + '</th>' + ci.map(i => '<th>' + f.prod.cols[i] + '</th>').join('') + '<th class="sep">Total</th><th>Por dia útil</th></tr></thead><tbody>' +
+      lin.map(l => { const t = l.v.reduce((a,b) => a+b, 0); return '<tr><td>' + l.s + '</td>' + ci.map(i => '<td>' + (l.v[i] ? fatNum(l.v[i]) : '–') + '</td>').join('') + '<td class="sep"><strong>' + fatNum(t) + '</strong></td><td>' + (t/f.du[0]).toLocaleString('pt-BR', {minimumFractionDigits:dec, maximumFractionDigits:dec}) + '</td></tr>'; }).join('') + '</tbody>';
+  };
+  const lin = f.prod.lin.filter(l => l.v.some(x => x)), kg = lin.filter(ehKg);
+  prod('fatProducao', 'Setor', 1, lin.filter(l => !ehKg(l)));
+  document.getElementById('fatBorrachaCard').style.display = kg.length ? '' : 'none';
+  if (kg.length) prod('fatBorracha', 'Produto', 0, kg);
   document.getElementById('fatNota').textContent = 'Ritmo compara a média por dia útil dos dois períodos, para que meses com mais ou menos dias não distorçam a leitura. Dias úteis: segunda a sexta, menos feriados nacionais. "novo" = sem faturamento no período comparado.';
   document.getElementById('fatRodape').textContent = 'Dados até ' + fatData(f.corte);
   document.getElementById('fatPrintTitulo').textContent = 'Grupo Rodomix · Faturamento acumulado até ' + fatData(f.corte);
