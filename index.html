@@ -422,22 +422,10 @@ body.aba-fat #seletoresGlobais .empresa-section,body.aba-fat #seletoresGlobais .
 .fat-tab .up{color:var(--green2);font-weight:600;}.fat-tab .dn{color:#b83010;font-weight:600;}
 .fat-tab .sep{border-left:1px solid var(--border2);}
 .fat-scroll{overflow-x:auto;}
-.fat-hero{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:14px;margin-bottom:14px;}
-.fat-h{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 22px;box-shadow:0 1px 4px rgba(0,0,0,.06);break-inside:avoid;}
-.fat-h.dn{background:#fdf3f0;border-color:rgba(217,64,32,.35);}
-.fat-h.up{background:#f0f9f5;border-color:rgba(15,158,114,.35);}
-.fat-h-num{font-family:'Syne',sans-serif;font-weight:700;line-height:1.1;font-size:clamp(22px,2.2vw,27px);color:var(--text);white-space:nowrap;}
-.fat-h-lin{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;}
-.fat-h.dn .fat-h-num,.fat-h.dn .fat-h-rs{color:#b83010;}.fat-h.up .fat-h-num,.fat-h.up .fat-h-rs{color:var(--green2);}
-.fat-h-pct{font-size:clamp(32px,3.6vw,42px);}
-.fat-h-rs{font-size:17px;font-weight:700;white-space:nowrap;}
-.fat-h-sub{font-size:12px;color:#555;margin-top:8px;line-height:1.5;}
-.fat-h-bar{display:grid;grid-template-columns:82px 1fr 78px;align-items:center;gap:8px;font-size:11.5px;color:var(--text2);margin-top:8px;font-variant-numeric:tabular-nums;}
-.fat-h-bar i{display:block;height:9px;border-radius:0 4px 4px 0;background:#a9a69f;}
-.fat-h-bar b{text-align:right;font-weight:600;}
-.fat-h.dn .fat-h-bar.at i{background:#d94020;}.fat-h.up .fat-h-bar.at i{background:#0f9e72;}
+#tab-faturamento .kpi.fat-dn{background:#fdf3f0;border-color:rgba(217,64,32,.35);}
+#tab-faturamento .kpi.fat-up{background:#f0f9f5;border-color:rgba(15,158,114,.35);}
+#tab-faturamento .kpi.fat-dn::after{background:var(--red);}#tab-faturamento .kpi.fat-up::after{background:var(--green);}
 #tab-faturamento .kpi-grid{grid-template-columns:repeat(4,1fr);}
-@media(max-width:768px){.fat-hero{grid-template-columns:1fr;gap:8px;}.fat-h{padding:14px;}}
 #tab-faturamento .card{margin-bottom:14px;}
 #tab-faturamento .two .card{margin-bottom:0;}
 #tab-faturamento .note{font-style:normal;color:#6a6865;line-height:1.5;}
@@ -455,8 +443,6 @@ body.aba-fat #seletoresGlobais .empresa-section,body.aba-fat #seletoresGlobais .
   #tab-faturamento{zoom:.74;}
   #tab-faturamento .card,#tab-faturamento .kpi{break-inside:avoid;}
   #tab-faturamento .kpi-grid{grid-template-columns:repeat(4,1fr)!important;margin-bottom:12px;}
-  #tab-faturamento .fat-hero{grid-template-columns:1fr 1.25fr 1.25fr!important;gap:12px;margin-bottom:10px;}
-  #tab-faturamento .fat-h{padding:14px 18px;}
   #tab-faturamento .kpi{padding:12px 16px;}
   #tab-faturamento .insight-item{padding:4px 0;}
   #tab-faturamento .two{grid-template-columns:1fr 1fr!important;}
@@ -471,7 +457,7 @@ body.aba-fat #seletoresGlobais .empresa-section,body.aba-fat #seletoresGlobais .
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rodomix DRE">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <meta name="app-build" content="20261221115822">
+  <meta name="app-build" content="20261221120822">
 
 </head>
 <body>
@@ -778,7 +764,6 @@ body.aba-fat #seletoresGlobais .empresa-section,body.aba-fat #seletoresGlobais .
         <button class="btn-print-dre" onclick="window.print()">&#128424; Imprimir / Salvar PDF</button>
       </div>
       <div class="fat-print-titulo" id="fatPrintTitulo"></div>
-      <div class="fat-hero" id="fatHero"></div>
       <div class="kpi-grid" id="fatKpis"></div>
       <div class="card">
         <div class="card-title">Leitura da semana</div>
@@ -14698,20 +14683,17 @@ function renderFaturamento() {
   const mm = fatMesAno(f.mes), aa = fatMesAno(f.ano);
 
   const kpi = (k, l, v, c, d) => '<div class="kpi ' + k + '"><div class="kpi-label">' + l + '</div><div class="kpi-value ' + c + '">' + v + '</div><div class="kpi-delta">' + d + '</div></div>';
-  const cp = p => p < 0 ? 'neg' : 'pos', sp = p => '<span class="' + (p < 0 ? 'dn' : 'up') + '">' + fatPct(p) + '</span>';
-  // Destaque: acumulado e diferença sobre o mês e o ano anterior
-  const barra = (c, t, v, mx) => '<div class="fat-h-bar ' + c + '"><span>Até ' + fatData(t,1).slice(0,8) + '</span><span><i style="width:' + (v/mx*100).toFixed(1) + '%"></i></span><b>' + fatNum(v) + '</b></div>';
-  const dest = (d, b, quando, dt) => b ? '<div class="fat-h ' + (d < 0 ? 'dn' : 'up') + '"><div class="kpi-label">' + (d < 0 ? '\u25BC Queda' : '\u25B2 Alta') + ' sobre ' + quando + '</div>' +
-    '<div class="fat-h-lin"><span class="fat-h-num fat-h-pct">' + fatPct(d/b) + '</span><span class="fat-h-rs">' + fmtFull(d) + '</span></div>' +
-    barra('', dt, b, Math.max(b, tot.a)) + barra('at', f.corte, tot.a, Math.max(b, tot.a)) + '</div>' : '';
-  document.getElementById('fatHero').innerHTML =
-    '<div class="fat-h"><div class="kpi-label">Faturamento acumulado</div><div class="fat-h-num">' + fmtFull(tot.a) + '</div><div class="fat-h-sub">Do dia 1 ao dia ' + Number(f.corte.slice(8)) + '<br>' + f.du[0] + ' dias úteis</div></div>' +
-    dest(tot.dm, tot.m, mm, f.mes) + dest(tot.dy, tot.y, aa, f.ano);
+  const cp = p => p < 0 ? 'neg' : 'pos';
+  // Linha 1 = totais do mês; linha 2 = por dia útil. As diferenças do acumulado ficam com fundo colorido.
+  const dest = (d, b, quando, dt) => kpi(d < 0 ? 'fat-dn' : 'fat-up', (d < 0 ? '\u25BC Queda' : '\u25B2 Alta') + ' sobre ' + quando, b ? fatPct(d/b) : 'novo', d < 0 ? 'neg' : 'pos', '<strong>' + fmtFull(d) + '</strong><br>até ' + fatData(dt,1) + ': ' + fmtFull(b));
   document.getElementById('fatKpis').innerHTML =
-    kpi('k0', 'Média por dia útil', fmtFull(tot.med), '', f.du[0] + ' dias úteis<br>' + mm + ': ' + fmtFull(tot.m/f.du[1])) +
-    kpi('k1', 'Ritmo × mês anterior', fatPct(tot.rm), cp(tot.rm), 'por dia útil, sobre ' + mm) +
-    kpi('k2', 'Ritmo × ano anterior', fatPct(tot.ry), cp(tot.ry), 'por dia útil, sobre ' + aa) +
-    kpi('k3', 'Projeção do mês', fmtFull(tot.proj), '', 'com mais ' + f.rest + ' dias úteis<br>na média atual');
+    kpi('k0', 'Faturamento acumulado', fmtFull(tot.a), '', 'do dia 1 ao dia ' + Number(f.corte.slice(8))) +
+    dest(tot.dm, tot.m, mm, f.mes) + dest(tot.dy, tot.y, aa, f.ano) +
+    kpi('k3', 'Projeção do mês', fmtFull(tot.proj), '', 'com mais ' + f.rest + ' dias úteis<br>na média atual') +
+    kpi('k0', 'Média por dia útil', fmtFull(tot.med), '', mm + ': ' + fmtFull(tot.m/f.du[1]) + '<br>' + aa + ': ' + fmtFull(tot.y/f.du[2])) +
+    kpi('k1', 'Ritmo × mês anterior', fatPct(tot.rm), cp(tot.rm), 'média por dia útil,<br>sobre ' + mm) +
+    kpi('k2', 'Ritmo × ano anterior', fatPct(tot.ry), cp(tot.ry), 'média por dia útil,<br>sobre ' + aa) +
+    kpi('k3', 'Dias úteis até o corte', String(f.du[0]), '', mm + ': ' + f.du[1] + '<br>' + aa + ': ' + f.du[2]);
 
   const it = (c, t, x) => '<div class="insight-item"><span class="tag tag-' + c + '">' + t + '</span><span>' + x + '</span></div>';
   const mov = p => Math.abs(p*100).toFixed(1).replace('.', ',') + '% ' + (p < 0 ? 'abaixo' : 'acima');
